@@ -45,7 +45,7 @@ public class AlarmReceiver extends BroadcastReceiver {
     try { b = Notification.Builder.class.getConstructor(Context.class, String.class).newInstance(c, CH); } catch (Exception e) { android.util.Log.e("haru", "builder", e); }
     Intent open = new Intent(c, MainActivity.class).putExtra("view", "diary").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
     String q = ASK[Calendar.getInstance().get(Calendar.DAY_OF_YEAR) % ASK.length];
-    b.setSmallIcon(R.mipmap.ic_note).setColor(0xFFE8501C).setContentTitle("오늘 일기 쓸 시간이에요").setContentText(q).setAutoCancel(true)
+    b.setSmallIcon(R.mipmap.ic_note).setColor(0xFF17181C).setContentTitle("오늘 일기 쓸 시간이에요").setContentText(q).setAutoCancel(true)
      .setContentIntent(PendingIntent.getActivity(c, 2, open, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
     try { ((NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE)).notify(7, b.build()); } catch (SecurityException e) { android.util.Log.w("haru", "no permission"); }
   }
