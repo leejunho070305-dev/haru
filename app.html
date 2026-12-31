@@ -1,4 +1,4 @@
-<!--haru 1798760395-->
+<!--haru 1798761062-->
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2264%22%20viewBox%3D%2218%2018%2072%2072%22%3E%3Cdefs%3E%3CclipPath%20id%3D%22c%22%3E%3Crect%20x%3D%2218%22%20y%3D%2218%22%20width%3D%2272%22%20height%3D%2272%22%20rx%3D%2218.72%22/%3E%3C/clipPath%3E%3C/defs%3E%3Cg%20clip-path%3D%22url%28%23c%29%22%3E%3Crect%20width%3D%22108%22%20height%3D%22108%22%20fill%3D%22%2317181C%22/%3E%3Crect%20x%3D%2233%22%20y%3D%2229%22%20width%3D%2242%22%20height%3D%2250%22%20rx%3D%229%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M43%2047.500l5%205%209-10%22%20fill%3D%22none%22%20stroke%3D%22%2317181C%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M43%2066h22%22%20stroke%3D%22%23CFD1D6%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22/%3E%3C/g%3E%3C/svg%3E">
@@ -28,13 +28,13 @@ nav{display:flex;border:1px solid var(--line);border-radius:14px;background:var(
 nav button{border:0;background:none;min-width:72px;font-weight:600}nav button[aria-pressed=true]{background:var(--ink);color:var(--inv)}
 nav svg{display:none;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:679px){#app{padding:10px 16px 104px;gap:12px}nav{position:fixed;inset:auto 0 0;z-index:9;border-width:1px 0 0;border-radius:0;padding:4px 8px calc(6px + env(safe-area-inset-bottom,0px))}nav button{flex:1;min-height:54px;display:grid;justify-items:center;align-content:center;gap:2px;font-size:13px;line-height:1.2;color:var(--sub);padding:0}nav button[aria-pressed=true]{background:none;color:var(--hot)}nav svg{display:block}header{justify-content:flex-end!important;min-height:22px}}
-#pick{min-height:38px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:0 10px}
 .ic{width:44px;padding:0}
-@media(max-width:679px){#pick{width:136px;font-size:15px;padding:0 6px}}
 #main{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
 @media(min-width:680px){#main.split{grid-template-columns:minmax(300px,5fr) minmax(0,6fr);grid-template-rows:auto 1fr}#main.split #fs{grid-column:2;grid-row:1/3}}
 #fold{width:100%;border:0;background:none;color:var(--sub);font-size:14px;margin:4px 0 -10px}
 #ym{font-size:20px;font-weight:700;letter-spacing:-.02em}
+#yml{position:relative;display:inline-flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}#yml i{width:7px;height:7px;border:solid var(--sub);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}#yml:focus-within{outline:2px solid var(--ink);outline-offset:4px;border-radius:6px}#pick{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+#cal{touch-action:pan-y;user-select:none;-webkit-user-select:none}@media(prefers-reduced-motion:no-preference){#cal.sl{animation:sl .18s ease-out}@keyframes sl{from{transform:translateX(var(--x));opacity:.35}}}
 #cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;margin-top:12px;text-align:center}
 #cal>span{font-size:13px;color:var(--sub);padding-bottom:4px}#cal .sun{color:var(--hot)}
 #cal button{border:0;background:none;padding:4px 0;min-height:58px;display:grid;justify-items:center;align-content:start;gap:3px;line-height:1.2;font-size:14px}
@@ -53,7 +53,7 @@ button.q{min-height:36px;border:0;background:none;padding:0 8px;font-size:14px;c
 </style>
 <div id="dbar" aria-label="D-day"></div>
 <section class="card" id="ded" hidden><div class="row"><h2>D-day</h2><button class="q" id="dclose">닫기</button></div><div id="dl"></div><button id="dadd" style="margin-top:12px">D-day 추가</button></section>
-<div id="main"><section class="card" aria-label="날짜" style="align-self:start"><div class="row"><span id="ym"></span><input type="date" id="pick" aria-label="날짜 선택" hidden><div style="display:flex;gap:6px"><button class="ic q" id="prev" aria-label="이전 날">←</button><button class="q" id="now">오늘</button><button class="ic q" id="next" aria-label="다음 날">→</button></div></div><div id="cal"></div><button id="fold" aria-controls="cal" hidden></button></section>
+<div id="main"><section class="card" aria-label="날짜" style="align-self:start"><div class="row" style="min-height:44px"><label id="yml"><span id="ym"></span><i aria-hidden="true"></i><input type="date" id="pick" aria-label="날짜 골라서 가기" required></label><button class="q" id="now" hidden>오늘로</button></div><div id="cal"></div><button id="fold" aria-controls="cal" hidden></button></section>
 
 <style>
 .two{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
@@ -420,7 +420,7 @@ function asks(){$('ql').innerHTML=three(cur,qi).map(q=>`<button data-q="${q}">${
 function head(){const x=dt(cur),t=cur===today(),n=`${x.getMonth()+1}월 ${x.getDate()}일`;$('title').textContent=view==='day'?(t?'오늘 하루 요약':n+' 요약'):view==='money'?(t?'오늘 얼마 썼어?':n+' 가계부'):view==='plan'?(t?'오늘 뭐부터 할까?':n+' 계획'):t?'오늘은 어땠어?':n+'의 기록';$('dh').textContent=t?'오늘의 일기':n+' 일기';$('dd').textContent=cur.replaceAll('-','. ')+' '+W[x.getDay()]+'요일';$('pick').value=cur;asks();
  for(const k of VS){$(k).hidden=view!==k;$('v-'+k).setAttribute('aria-pressed',k===view)}
  const g=lin();$('main').className=g?'':'split '+view;$('ys').hidden=$('ms').hidden=$('tally').hidden=view!=='diary';$('sum').hidden=$('fixc').hidden=view!=='money';$('rc').hidden=view!=='plan';$('fs2').hidden=g;
- $('ph').textContent=t?'오늘 할 일':n+' 할 일';$('mh').textContent=n;const u=week()?'주':'달';$('prev').ariaLabel='이전 '+u;$('next').ariaLabel='다음 '+u}
+ $('ph').textContent=t?'오늘 할 일':n+' 할 일';$('mh').textContent=n;const k=today(),sun=d=>shift(d,-dt(d).getDay());$('now').hidden=week()?sun(cur)===sun(k):cur.slice(0,7)===k.slice(0,7)}
 function go(d){const y=cur.slice(0,4);if(d!==cur){qi=0;if(F.id)clear()}cur=d;head();if(y!==d.slice(0,4)||!$('yr').children.length)year();fields();marks()}
 function toast(s,undo){const t=$('toast');t.children[0].textContent=s;t.children[1].hidden=!undo;t.children[1].onclick=()=>{undo();t.hidden=true};t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,7000)}
 
@@ -430,7 +430,15 @@ $('ql').onclick=e=>{const q=e.target.closest('[data-q]')?.dataset.q;if(!q)return
 $('text').oninput=e=>edit(v=>v.text=e.target.value);$('memo').oninput=e=>edit(v=>v.memo=e.target.value);
 $('ask').onclick=()=>{qi++;asks()};
 for(const i of['yr','past','sim','ago','diary','cal'])$(i).addEventListener('click',e=>{if(i==='diary'&&!e.target.closest('#hint'))return;const b=e.target.closest('[data-d]');if(b){go(b.dataset.d);if((i!=='cal'||view==='money'&&innerWidth<680))scrollTo(0,0)}});
-$('pick').onchange=e=>{if(okDate(e.target.value))go(e.target.value)};$('prev').onclick=()=>go(week()?shift(cur,-7):month(-1));$('next').onclick=()=>go(week()?shift(cur,7):month(1));$('fold').onclick=()=>{unfolded[view]=!unfolded[view];head();cal()};phone.addEventListener('change',()=>{head();marks()});$('now').onclick=()=>go(today());
+$('pick').onchange=e=>{if(okDate(e.target.value))go(e.target.value)};$('pick').onclick=()=>{try{$('pick').showPicker()}catch{}};
+// 달력을 옆으로 밀면 이전·다음 주나 달로
+{const C=$('cal'),turn=n=>{go(week()?shift(cur,7*n):month(n));C.classList.remove('sl');C.style.setProperty('--x',n*36+'px');void C.offsetWidth;C.classList.add('sl')};let p=null,skip=0,wx=0,wt=0;
+C.addEventListener('pointerdown',e=>{p=e.isPrimary&&!e.button?{x:e.clientX,y:e.clientY}:null});
+addEventListener('pointerup',e=>{if(!p)return;const x=e.clientX-p.x,y=e.clientY-p.y;p=null;if(Math.abs(x)<40||Math.abs(x)<Math.abs(y)*1.5||$('fs').disabled)return;skip=Date.now();turn(x<0?1:-1)});addEventListener('pointercancel',()=>p=null);
+C.addEventListener('click',e=>{if(Date.now()-skip<350){e.stopPropagation();e.preventDefault()}},true);
+C.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();const t=Date.now();if(t-wt>250)wx=0;wt=t;if(wx===null)return;wx+=e.deltaX;if(Math.abs(wx)>60){const n=wx>0?1:-1;wx=null;turn(n)}},{passive:false});
+C.addEventListener('keydown',e=>{const n={PageDown:1,PageUp:-1}[e.key];if(n){e.preventDefault();turn(n);C.querySelector('[data-d="'+cur+'"]')?.focus()}})}
+$('fold').onclick=()=>{unfolded[view]=!unfolded[view];head();cal()};phone.addEventListener('change',()=>{head();marks()});$('now').onclick=()=>go(today());
 for(const k of VS)$('v-'+k).onclick=()=>{view=k;head();marks()};
 $('k-out').onclick=()=>{F.i=false;form()};$('k-in').onclick=()=>{F.i=true;form()};$('cats').onclick=e=>{const b=e.target.closest('button');if(b){F.c=b.textContent;form()}};
 $('cur').innerHTML='<option value="">원</option>'+Object.entries(CUR).map(([k,u])=>`<option value="${k}">${u[0]}</option>`).join('');$('cur').onchange=e=>{F.f=e.target.value;if(F.f)$('amt').value=$('amt').value.replaceAll(',','');else num($('amt'));fxs()};$('rate').oninput=conv;$('rate').onchange=()=>{const n=dec($('rate')),c=F.f;if(n&&c)setCfg(v=>v.fx[c]=n)};$('amt').oninput=e=>{if(F.f)conv();else num(e.target)};$('undo').onclick=clear;$('dp').onclick=()=>go(shift(cur,-1));$('dx').onclick=()=>go(shift(cur,1));
@@ -527,4 +535,4 @@ self.claude?.hot?.snapshot?.(()=>({cur,view,drafts:drafts(),money:{...F,a:$('amt
 self.claude?.hot?.ready?claude.hot.ready(start):start(self.claude?.hot?.data);
 }</script>
 </body></html>
-<!--end 1798760395-->
+<!--end 1798761062-->
