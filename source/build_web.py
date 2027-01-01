@@ -1,6 +1,6 @@
 """화면 코드 만들기. index.html + shim.js -> 저장소에 올릴 app.html, pc.html 과 기기에 넣을 파일."""
 import re,os,sys,time
-D=os.path.dirname(os.path.abspath(__file__));SRC=os.environ.get('HARU_INDEX',D+'/index.html');NAME='하루 일과 정리'
+D=os.path.dirname(os.path.abspath(__file__));SRC=os.environ.get('HARU_INDEX',D+'/index.html');NAME='Todayish'
 rd=lambda p:open(p,encoding='utf-8').read()
 def wr(p,s):
     os.makedirs(os.path.dirname(p),exist_ok=True);open(p,'w',encoding='utf-8').write(s)
