@@ -24,9 +24,9 @@ function merge3(b,l,r){if(!l)return b&&canon(b)===canon(r)?null:r;if(!r)return b
   else if(L===undefined)o[k]=R;else if(R===undefined)o[k]=L;
   else if(k==='text'||k==='memo')o[k]=!L?R:!R?L:joinText(B||'',L,R);
   else if(k==='tasks')o[k]=list3(B,L,R,t=>t.r||t.t);
-  else if(k==='tags')o[k]=list3(B,L,R,x=>x);
+  else if(k==='tags'||k==='hb')o[k]=!L?R:!R?L:list3(B,L,R,x=>x);
   else if(k==='off')o[k]=[...new Set([...L,...R])];
-  else if(['money','cats','rep','dday','fix'].includes(k))o[k]=!L?R:!R?L:list3(B,L,R,x=>x.id);
+  else if(['money','cats','rep','dday','fix','hab'].includes(k))o[k]=!L?R:!R?L:list3(B,L,R,x=>x.id);
   else if(k==='fx'||k==='names')o[k]={...R,...L};
   else if(k==='moods')o[k]=L.length?L:R;
   else o[k]=L===''||L===0||L===null?R:L}
