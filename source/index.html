@@ -430,7 +430,7 @@ function head(){const x=dt(cur),t=cur===today(),n=`${x.getMonth()+1}월 ${x.getD
  $('app').dataset.v=view;$('fab').hidden=view!=='money';if(view!=='money')$('mfc').hidden||closeM();$('ys').hidden=$('ms').hidden=view!=='diary';$('sum').hidden=$('fixc').hidden=view!=='money';$('rc').hidden=view!=='plan';$('fs2').hidden=lin()||view==='day';
  $('mh').textContent=n;const k=today(),sun=d=>shift(d,-dt(d).getDay());$('now').hidden=week()?sun(cur)===sun(k):cur.slice(0,7)===k.slice(0,7)}
 function go(d){const y=cur.slice(0,4);if(d!==cur){qi=0;if(F.id)clear()}cur=d;head();if(y!==d.slice(0,4)||!$('yr').children.length)year();fields();asks();marks()}
-function toast(s,undo){const t=$('toast');t.children[0].textContent=s;t.children[1].hidden=!undo;t.children[1].onclick=()=>{undo();t.hidden=true};t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,7000)}
+function toast(s,undo){const t=$('toast');t.children[0].textContent=s;t.children[1].hidden=!undo;t.children[1].onclick=()=>{undo();t.hidden=true};t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,undo?3400:2500)}
 
 $('mood').innerHTML=M.map(m=>`<button data-m="${m[0]}" aria-pressed="false">${face(m)}${m[1]}</button>`).join('');
 $('mood').onclick=e=>{const m=e.target.closest('button')?.dataset.m;if(!m)return;const l=get(cur).moods;if(!l.includes(m)&&l.length>2)return toast('감정은 세 개까지 고를 수 있어요');edit(v=>v.moods=l.includes(m)?l.filter(x=>x!==m):[...l,m])};
