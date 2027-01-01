@@ -24,6 +24,7 @@ function merge3(b,l,r){if(!l)return b&&canon(b)===canon(r)?null:r;if(!r)return b
   else if(L===undefined)o[k]=R;else if(R===undefined)o[k]=L;
   else if(k==='text'||k==='memo')o[k]=!L?R:!R?L:joinText(B||'',L,R);
   else if(k==='tasks')o[k]=list3(B,L,R,t=>t.r||t.t);
+  else if(k==='tags')o[k]=list3(B,L,R,x=>x);
   else if(k==='off')o[k]=[...new Set([...L,...R])];
   else if(['money','cats','rep','dday','fix'].includes(k))o[k]=!L?R:!R?L:list3(B,L,R,x=>x.id);
   else if(k==='fx')o[k]={...R,...L};
@@ -95,7 +96,7 @@ addEventListener('DOMContentLoaded',async()=>{const h=document.querySelector('he
  await loaded;show(on()?'busy':'off');if(N&&N.view()==='diary')$('v-diary').click();sync()});
 if(N){let H=innerHeight,W0=innerWidth;addEventListener('resize',()=>{if(innerWidth!==W0){W0=innerWidth;H=innerHeight}H=Math.max(H,innerHeight);const n=document.querySelector('nav');if(n)n.style.display=innerHeight<H*.78?'none':''})}
 self.openDiary=()=>$('v-diary')?.click();
-self.appBack=()=>{for(const i of['sc','dc','ded'])if($(i)&&!$(i).hidden){$(i).hidden=true;return true}if($('v-plan').getAttribute('aria-pressed')!=='true'){$('v-plan').click();scrollTo(0,0);return true}return false};
+self.appBack=()=>{if($('mfc')&&!$('mfc').hidden){self.closeMoney();return true}for(const i of['sc','dc','ded'])if($(i)&&!$(i).hidden){$(i).hidden=true;return true}if($('v-day').getAttribute('aria-pressed')!=='true'){$('v-day').click();scrollTo(0,0);return true}return false};
 addEventListener('online',()=>sync());document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync();else if(on()&&Object.values(mem).some(r=>r.dirty)){clearTimeout(timer);sync()}});setInterval(()=>{if(!document.hidden)sync()},25000);
 self.__sync={sync,mem:()=>mem,merge3};
 })();
