@@ -56,7 +56,7 @@ nav svg{display:none;width:24px;height:24px;fill:none;stroke:currentColor;stroke
 @media(min-width:680px){#diary{grid-template-columns:minmax(0,1.8fr) minmax(0,1fr)}}
 .col{display:grid;gap:16px;align-content:start}
 textarea{width:100%;display:block;resize:vertical;border:1px solid var(--line);border-radius:12px;background:var(--soft);padding:16px;line-height:1.8}
-#text{min-height:320px;margin:14px 0 12px;font-size:17px}
+#body .tx{min-height:320px;margin:14px 0 12px;font-size:17px}
 #qs{border-top:1px solid var(--line);margin-top:14px;padding-top:14px}
 #ql{display:grid;margin-top:4px}
 #ql [data-q]{border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;text-align:left;padding:10px 2px;display:flex;justify-content:space-between;gap:12px}
@@ -78,7 +78,7 @@ textarea{width:100%;display:block;resize:vertical;border:1px solid var(--line);b
 <div id="main"><fieldset id="fs" disabled>
 <div id="diary"><section class="card"><div id="mood" aria-label="오늘의 감정"></div></section>
  <section class="card"><div class="row"><h2 id="dh">일기</h2><span class="sub" id="len"></span></div>
- <textarea id="text" aria-label="일기" placeholder="있었던 일, 든 생각, 아무거나. 한 줄만 써도 돼."></textarea>
+ <div id="body"></div>
  <button id="hint" hidden></button><figure id="pf" hidden><img id="pi" alt="이날의 사진"><button id="px">사진 빼기</button></figure>
  <div id="tags"></div><div id="tl" hidden></div><button class="q" id="pb" hidden>+ 사진</button><input type="file" id="pfile" accept="image/*" hidden></section>
  <section class="card"><div class="row"><h2>오늘의 질문</h2><button class="q" id="ask">다른 질문</button></div><div id="ql"></div></section>
@@ -145,8 +145,8 @@ textarea{width:100%;display:block;resize:vertical;border:1px solid var(--line);b
 #yr .cur{outline:2px solid var(--ink)}
 @media(max-width:600px){#yr{grid-auto-flow:column;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:repeat(32,18px)}#yr .m{text-align:center;font-size:13px;letter-spacing:-.05em}}
 .sw2{display:flex;align-items:center;gap:10px;min-height:44px}.sw2 input{width:22px;height:22px;margin:0;accent-color:var(--hot)}
-#text.paper{background:repeating-linear-gradient(transparent 0 33px,light-dark(#e3dbc3,#403c30) 33px 34px) 0 16px/100% 34px local,light-dark(#fffcf0,#24221b);line-height:34px;padding:16px 20px;border-color:light-dark(#e3dbc3,#403c30);border-radius:6px}
-#text.pen{font-family:Gaegu,"Pretendard Variable",sans-serif;font-size:21px}
+#body.paper .tx{background:repeating-linear-gradient(transparent 0 33px,light-dark(#e3dbc3,#403c30) 33px 34px) 0 16px/100% 34px local,light-dark(#fffcf0,#24221b);line-height:34px;padding:16px 20px;border-color:light-dark(#e3dbc3,#403c30);border-radius:6px}
+#body.pen textarea{font-family:Gaegu,"Pretendard Variable",sans-serif;font-size:21px}
 #pf{margin:0 0 12px;position:relative}#pf img{display:block;width:100%;max-height:420px;object-fit:contain;border-radius:12px;background:var(--soft)}#pf button{position:absolute;right:8px;top:8px;min-height:32px;font-size:13px;padding:0 10px;opacity:.9}
 #ago button{display:block;width:100%;border:0;border-top:1px solid var(--line);border-radius:0;background:none;text-align:left;padding:10px 0}#ago button:first-child{border:0}#ago b{display:block;font-size:15px}#ago span{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;color:var(--sub);overflow-wrap:anywhere}
 .st{margin-top:12px}.st .row{font-size:15px;margin-bottom:3px}
@@ -202,7 +202,7 @@ footer{display:none;margin-top:auto;border-top:1px solid var(--line);padding-top
 #plan>.card+.card{border-top:1px solid var(--line);padding-top:20px}.z{border:0}#memo{min-height:84px;border:0;field-sizing:content}#cm .c input{background:var(--card)}.a{border:0}
 /* 일기 */
 #mood{margin:0;gap:4px}#mood button{border:0;background:none;border-radius:16px;font-size:13.500px;padding:9px 0 7px;color:var(--sub)}#mood svg{width:38px;height:38px}#mood [aria-pressed=true]{background:color-mix(in srgb,var(--m) 34%,var(--card));color:var(--ink)}#mood [aria-pressed=true] circle{fill:var(--m)}
-#diary>.card:first-child{margin-bottom:22px}#text{border:0;background:none;padding:0;min-height:132px;margin:6px 0 8px;field-sizing:content;border-radius:6px}#text.paper{padding:16px 18px;min-height:210px}#text:focus-visible{outline:0}
+#diary>.card:first-child{margin-bottom:22px}#body .tx{border:0;background:none;padding:0;min-height:132px;margin:6px 0 8px;field-sizing:content;border-radius:6px}#body.paper .tx{padding:16px 18px;min-height:210px}#body textarea:focus-visible{outline:0}
 #tags{display:flex;flex-wrap:wrap;gap:0 14px;align-items:center}#tags button{border:0;background:none;padding:0;min-height:40px;font-weight:600}#tags .ad{font-weight:500;color:var(--sub)}
 #tl{margin:0 0 6px}#tl div{display:flex;flex-wrap:wrap;gap:0 20px}#tl button{border:0;background:none;padding:0;min-height:42px;color:var(--sub)}#tl button:hover{color:var(--ink)}#tn{border:0;border-bottom:1px solid var(--line);background:none;width:150px;min-height:40px;padding:0}#tn:focus{outline:0;border-color:var(--ink)}#pb{margin-left:-8px}.tgs{margin-top:12px;font-size:15px}
 #ql [data-q]{min-height:50px;align-items:center}
@@ -222,9 +222,13 @@ footer{display:none;margin-top:auto;border-top:1px solid var(--line);padding-top
 
 button.q{border:0;background:none;font-size:14.500px;color:var(--sub);padding:0 8px;min-height:40px;text-decoration:none}button.q:hover{color:var(--ink)}#sheet .row>button.q{margin-right:-8px}#edc{margin-left:-8px}#ask{text-decoration:none}
 #plan>.card:first-child h2{display:none}#plan>.card:first-child>.row{min-height:0}
-#text,#memo{resize:none}
+#body textarea,#memo{resize:none}
 @media(min-width:1000px){.ti:last-child{grid-column:1/-1}.ti.dy{grid-column:3}.ti.w.td{grid-row:1/4}}
 .dr{display:block}.dr img{display:block;width:100%;height:76px}.qq.sh{-webkit-line-clamp:2}.dr .qq{font-weight:500}#cal button{min-height:62px}
+/* 일기 속 질문 칸 */
+#body.qs .tx{min-height:34px;margin:4px 0}#body.qs .tx:last-child{min-height:68px}#body.qs .tx.mid:placeholder-shown{min-height:18px;height:18px}
+.qa{background:var(--soft);border-radius:18px;padding:10px 8px 13px 16px;margin:10px 0}.qa>div{display:flex;justify-content:space-between;align-items:center;gap:8px}.qa b{font-size:14.500px;color:var(--hot);line-height:1.4}.qa button{flex:none;width:38px;min-height:34px;padding:0;border:0;background:none;color:var(--sub);font-size:18px}.qa textarea{border:0;border-radius:0;background:none;padding:0 8px 0 0;font-size:17px;line-height:1.6;min-height:28px;field-sizing:content}
+#ql .dn{color:var(--sub)}
 </style>
 <script>{
 const $=i=>document.getElementById(i),W='일월화수목금토',p2=n=>String(n).padStart(2,'0');
@@ -326,7 +330,7 @@ function paint({cv,ac,sh}){const e=document.documentElement,si=inkOn(sh),ci=inkO
  try{localStorage.setItem('look2',JSON.stringify({cv,ac,sh}))}catch{}try{self.Haru?.bars?.(cv,d===(lum(sh)<.18)?sh:cv,d)}catch{}}
 try{const a=JSON.parse(localStorage.getItem('look2'))||{};paint({cv:hex(a.cv,LOOK.cv),ac:hex(a.ac,LOOK.ac),sh:hex(a.sh,LOOK.sh)})}catch{paint(LOOK)}
 function look(){if(!ready&&!R[CFG])return;const l=get(CFG).look||LOOK;paint(l);for(const p of document.querySelectorAll('.pal[data-p]')){const v=l[p.dataset.p];for(const b of p.querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.b===v);const c=p.querySelector('input');c.value=v;c.previousElementSibling.style.setProperty('--c',v);p.querySelector('label').classList.toggle('on',!PALS[p.dataset.p].includes(v))}
- for(const[i,b]of[...$('sets').children].entries())b.setAttribute('aria-pressed',['cv','ac','sh'].every((k,n)=>SETS[i][n+1]===l[k]));$('text').classList.toggle('paper',l.nt);$('text').classList.toggle('pen',l.pen);$('paper').checked=l.nt;$('pen').checked=l.pen}
+ for(const[i,b]of[...$('sets').children].entries())b.setAttribute('aria-pressed',['cv','ac','sh'].every((k,n)=>SETS[i][n+1]===l[k]));$('body').classList.toggle('paper',l.nt);$('body').classList.toggle('pen',l.pen);$('paper').checked=l.nt;$('pen').checked=l.pen}
 const dn=d=>Math.round((Date.UTC(...d.split('-').map((x,i)=>i===1?x-1:+x))-Date.UTC(...today().split('-').map((x,i)=>i===1?x-1:+x)))/864e5);
 const ddays=()=>get(CFG).dday.filter(x=>x.d&&dn(x.d)>=0).sort((a,b)=>a.d<b.d?-1:1);function dbar(){if(view==='day')home()}
 function dlist(focus){const L=[...get(CFG).dday].sort((a,b)=>(a.d||'9')<(b.d||'9')?-1:1);$('dl').replaceChildren(...L.map(x=>{const e=document.createElement('div');e.className='v';e.dataset.v=x.id;e.innerHTML='<input maxlength="30" placeholder="예: 원서 마감" aria-label="D-day 이름"><input type="date" aria-label="D-day 날짜"><button aria-label="삭제">×</button>';e.children[0].value=x.n;e.children[0].id='dn-'+x.id;e.children[1].value=x.d;e.children[1].id='dd-'+x.id;return e}));if(focus)$('dn-'+focus)?.focus()}
@@ -389,19 +393,31 @@ function money(){const mo=cur.slice(0,7),D=mdays(mo),o=D.reduce((a,d)=>a+spent(d
  $('fl').replaceChildren(...get(CFG).fix.filter(x=>!x.to||x.to>=today()).sort((a,b)=>a.day-b.day).map(x=>{const e=el('div','e'),t=el('span','m'),l=el('span','',x.n||x.c),b=el('button','','×');l.append(el('small','',`매달 ${x.day}일, ${x.c}`));t.append(l,el('b','',won(x.a)+'원'));b.ariaLabel='그만 적기';b.dataset.id=x.id;e.append(t,b);return e}));
  const C={};for(const d of D)for(const m of cash(d))if(!m.i)C[m.c]=(C[m.c]||0)+m.a;const L=Object.entries(C).sort((a,b)=>b[1]-a[1]);
  $('bars').replaceChildren(...L.map(([c,a])=>{const e=el('div'),w=el('div','row'),b=el('div','bar'),i=el('i');w.append(el('span','',c),el('span','',`${won(a)}원 (${Math.round(a/o*100)}%)`));i.style.width=a/L[0][1]*100+'%';b.append(i);e.append(w,b);return e}))}
-function fields(){const v=get(cur);for(const k of['text','memo'])if($(k).value!==v[k])$(k).value=v[k];menu=null;tasks();if(!$('cm').hidden&&!$('cm').contains(document.activeElement))manage();if(!$('ded').hidden&&!$('ded').contains(document.activeElement))dlist()}
-function asks(){$('ql').innerHTML=three(cur,qi).map(q=>`<button data-q="${q}">${q}<span>답하기</span></button>`).join('')}
+function fields(){const v=get(cur);if($('memo').value!==v.memo)$('memo').value=v.memo;if(shown!==v.text||shownD!==cur)body();menu=null;tasks();if(!$('cm').hidden&&!$('cm').contains(document.activeElement))manage();if(!$('ded').hidden&&!$('ded').contains(document.activeElement))dlist()}
+function asks(){const B=Object.fromEntries([...$('body').querySelectorAll('.qa')].map(e=>[e.dataset.q,e.lastChild.value.trim()]));$('ql').innerHTML=three(cur,qi).map(q=>`<button data-q="${q}"${q in B?' class="dn"':''}>${q}<span>${B[q]?'✓ 답했어요':q in B?'쓰는 중':'답하기'}</span></button>`).join('')}
+// 일기 글은 한 덩어리로 저장한다. 질문과 똑같은 줄이 나오면 그 줄부터 빈 줄 전까지를 질문 칸으로 보여준다.
+let shown=null,shownD='';const QS=new Set(Q);
+function parse(t){const S=[{t:[]}];for(const l of t.split('\n')){const q=l.trim(),z=S.at(-1);if(QS.has(q)){if(z.q)S.push({t:[]});S.push({q,t:[]})}else if(z.q&&!l.trim())S.push({t:[]});else z.t.push(l)}if(S.at(-1).q)S.push({t:[]});return S.map(x=>({q:x.q,t:S.length>1?x.t.join('\n').trim():x.t.join('\n')}))}
+function body(at,end){const B=$('body'),a=document.activeElement,T=[...B.querySelectorAll('textarea')],i=at??T.indexOf(a),p=i>=0&&a.selectionStart,S=parse(get(cur).text);shown=get(cur).text;shownD=cur;B.classList.toggle('qs',S.length>1);
+ B.replaceChildren(...S.map((x,n)=>{const t=el('textarea');t.value=x.t;t.rows=1;if(!x.q){t.className='tx'+(n&&n<S.length-1?' mid':'');t.ariaLabel='일기';t.placeholder=n===0&&S.length===1||n===0?'있었던 일, 든 생각, 아무거나. 한 줄만 써도 돼.':n===S.length-1?'이어서 쓰기':' ';if(!n)t.id='text';return t}
+  const e=el('div','qa'),h=el('div'),c=el('button','','×');e.dataset.q=x.q;c.ariaLabel='질문과 답 지우기';t.ariaLabel=x.q;t.placeholder='여기에 답하기';h.append(el('b','',x.q),c);e.append(h,t);return e}));
+ const f=i>=0&&B.querySelectorAll('textarea')[i];if(f){f.focus({preventScroll:at==null});const n=at!=null?f.value.length:Math.min(p||0,f.value.length);f.setSelectionRange(n,n)}}
+const gather=skip=>{const E=[...$('body').children];if(E.length===1)return E[0].value;return E.filter(e=>e!==skip).map(e=>{if(!e.dataset.q)return e.value.replace(/^\s*\n/,'').trimEnd();const a=e.lastChild.value.replace(/\n\s*\n+/g,'\n').trim();return a?e.dataset.q+'\n'+a:''}).filter(Boolean).join('\n\n')};
+const keepText=()=>{const t=gather();shown=t;edit(v=>v.text=t);asks()};
 function head(){const x=dt(cur),t=cur===today(),n=`${x.getMonth()+1}월 ${x.getDate()}일`;$('title').textContent=view==='money'?`${x.getMonth()+1}월에 쓴 돈`:view==='diary'?(t?'오늘은 어땠어?':n+'의 기록'):`${n} ${W[x.getDay()]}요일`;$('pick').value=cur;asks();
  for(const k of VS){$(k).hidden=view!==k;$('v-'+k).setAttribute('aria-pressed',k===view)}
  $('app').dataset.v=view;$('fab').hidden=view!=='money';if(view!=='money')$('mfc').hidden||closeM();$('ys').hidden=$('ms').hidden=view!=='diary';$('sum').hidden=$('fixc').hidden=view!=='money';$('rc').hidden=view!=='plan';$('fs2').hidden=lin()||view==='day';
  $('mh').textContent=n;const k=today(),sun=d=>shift(d,-dt(d).getDay());$('now').hidden=week()?sun(cur)===sun(k):cur.slice(0,7)===k.slice(0,7)}
-function go(d){const y=cur.slice(0,4);if(d!==cur){qi=0;if(F.id)clear()}cur=d;head();if(y!==d.slice(0,4)||!$('yr').children.length)year();fields();marks()}
+function go(d){const y=cur.slice(0,4);if(d!==cur){qi=0;if(F.id)clear()}cur=d;head();if(y!==d.slice(0,4)||!$('yr').children.length)year();fields();asks();marks()}
 function toast(s,undo){const t=$('toast');t.children[0].textContent=s;t.children[1].hidden=!undo;t.children[1].onclick=()=>{undo();t.hidden=true};t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,7000)}
 
 $('mood').innerHTML=M.map(m=>`<button data-m="${m[0]}" aria-pressed="false">${face(m)}${m[1]}</button>`).join('');
 $('mood').onclick=e=>{const m=e.target.closest('button')?.dataset.m;if(!m)return;const l=get(cur).moods;if(!l.includes(m)&&l.length>2)return toast('감정은 세 개까지 고를 수 있어요');edit(v=>v.moods=l.includes(m)?l.filter(x=>x!==m):[...l,m])};
-$('ql').onclick=e=>{const q=e.target.closest('[data-q]')?.dataset.q;if(!q)return;const T=$('text');if(!get(cur).text.includes(q))edit(v=>v.text=(v.text.trim()?v.text.trimEnd()+'\n\n':'')+q+'\n');T.value=get(cur).text;let p=T.value.indexOf(q)+q.length+1;T.focus();T.setSelectionRange(p,p)};
-$('text').oninput=e=>edit(v=>v.text=e.target.value);$('memo').oninput=e=>edit(v=>v.memo=e.target.value);
+$('ql').onclick=e=>{const q=e.target.closest('[data-q]')?.dataset.q;if(!q||$('fs').disabled)return;const B=$('body'),idx=()=>[...B.querySelectorAll('textarea')].findIndex(t=>t.parentNode.dataset.q===q);if(idx()<0){const t=gather().trimEnd(),n=(t?t+'\n\n':'')+q,o=get(cur);R[cur]={...o,text:n};body();R[cur]=o;shown=o.text}const t=B.querySelectorAll('textarea')[idx()];t.focus({preventScroll:true});t.setSelectionRange(t.value.length,t.value.length);t.parentNode.scrollIntoView({block:'center'});asks()};
+$('body').oninput=keepText;
+$('body').addEventListener('keydown',e=>{const t=e.target,b=t.parentNode;if(!b.dataset.q||e.isComposing)return;if(e.key==='Enter'&&t.selectionStart===t.value.length&&(!t.value.trim()||t.value.endsWith('\n'))){e.preventDefault();t.value=t.value.trim();keepText();b.nextElementSibling.focus()}});
+$('body').onclick=e=>{const c=e.target.closest('.qa button');if(!c)return;const b=c.closest('.qa'),d=cur,had=get(cur).text,ans=b.lastChild.value.trim(),t=gather(b);edit(v=>v.text=t);body();asks();if(ans)toast('질문과 답을 지웠어요',()=>{const v=norm(get(d));v.text=had;put(d,v);fields();asks();marks()})};
+$('memo').oninput=e=>edit(v=>v.memo=e.target.value);
 $('ask').onclick=()=>{qi++;asks()};
 for(const i of['yr','past','sim','ago','diary','cal'])$(i).addEventListener('click',e=>{if(i==='diary'&&!e.target.closest('#hint'))return;const b=e.target.closest('[data-d]');if(b){go(b.dataset.d);if(i!=='cal')scrollTo(0,0)}});
 $('pick').onchange=e=>{if(okDate(e.target.value))go(e.target.value)};$('pick').onclick=()=>{try{$('pick').showPicker()}catch{}};
