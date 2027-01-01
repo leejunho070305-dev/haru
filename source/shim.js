@@ -94,9 +94,9 @@ addEventListener('DOMContentLoaded',async()=>{const h=document.querySelector('he
  if(N){const a=JSON.parse(N.alarm());$('a-on').checked=a.on;$('a-t').value=String(a.h).padStart(2,'0')+':'+String(a.m).padStart(2,'0');const set=()=>{const[x,y]=($('a-t').value||'21:00').split(':');N.setAlarm($('a-on').checked,+x,+y)};$('a-on').onchange=$('a-t').onchange=set;
   const today=()=>{const d=new Date;return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};subs.push(()=>{const t=today();N.setWritten(mem[t]?.v?.text?.trim()?t:'')})}
  await loaded;show(on()?'busy':'off');if(N&&N.view()==='diary')$('v-diary').click();sync()});
-if(N){let H=innerHeight,W0=innerWidth;addEventListener('resize',()=>{if(innerWidth!==W0){W0=innerWidth;H=innerHeight}H=Math.max(H,innerHeight);const n=document.querySelector('nav');if(n)n.style.display=innerHeight<H*.78?'none':''})}
+if(N){let H=innerHeight,W0=innerWidth,kb=false;addEventListener('resize',()=>{if(innerWidth!==W0){W0=innerWidth;H=innerHeight}H=Math.max(H,innerHeight);const n=document.querySelector('nav');const k=innerHeight<H*.78;if(n)n.style.display=k?'none':'';if(kb&&!k)self.unfocus?.();kb=k})}
 self.openDiary=()=>$('v-diary')?.click();
-self.appBack=()=>{if($('mfc')&&!$('mfc').hidden){self.closeMoney();return true}for(const i of['sc','dc','ded'])if($(i)&&!$(i).hidden){$(i).hidden=true;return true}if($('v-day').getAttribute('aria-pressed')!=='true'){$('v-day').click();scrollTo(0,0);return true}return false};
+self.appBack=()=>{if(self.closeTop?.())return true;if($('v-day').getAttribute('aria-pressed')!=='true'){$('v-day').click();scrollTo(0,0);return true}return false};
 addEventListener('online',()=>sync());document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync();else if(on()&&Object.values(mem).some(r=>r.dirty)){clearTimeout(timer);sync()}});setInterval(()=>{if(!document.hidden)sync()},25000);
 self.__sync={sync,mem:()=>mem,merge3};
 })();

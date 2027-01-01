@@ -513,6 +513,11 @@ $('load').onclick=()=>$('file').click();
 $('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f||$('fs').disabled)return;try{const o=JSON.parse(await f.text());if(!o.days||typeof o.days!=='object')throw 0;let n=0;if(o.days[CFG]){const v=norm(get(CFG)),w=norm(o.days[CFG]);for(const k of['cats','rep','dday','fix'])v[k]=both(v[k],w[k]);v.fx={...w.fx,...v.fx};v.look=v.look||w.look;put(CFG,v)}for(const d of Object.keys(o.days))if(d!==CFG&&okDate(d)&&empty(get(d))){const v=norm(o.days[d]);if(!empty(v)){put(d,v);n++}}fields();marks();toast(n+'일치 기록을 불러왔어요')}catch{toast('이 파일은 백업 파일이 아니에요')}};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)flush();else if(day!==today()){const was=day;day=today();go(cur===was?day:cur)}});
 
+// 뒤로 가기: 열려 있는 것을 하나씩 닫고, 다 닫혀 있으면 false
+function unfocus(){const a=document.activeElement;if(!a?.matches?.('input:not([type=checkbox]),textarea,select'))return false;const t=a.closest('#tasks .t');a.blur();if(t&&!a.value.trim()){const i=+t.dataset.i;editT(v=>v.tasks.splice(i,1));tasks()}return true}
+function closeTop(){if(!$('mfc').hidden){closeM();return true}if(menu!==null){menu=null;document.activeElement?.blur();tasks();return true}if(unfocus())return true;if(document.activeElement?.closest?.('#tasks .t')){document.activeElement.blur();return true}
+ for(const i of['sc','dc'])if($(i)&&!$(i).hidden){$(i).hidden=true;return true}if(!$('ded').hidden){$('dclose').click();return true}if(view==='plan'&&!$('cm').hidden){$('edc').click();return true}if(view==='diary'&&tagOpen){tagOpen=false;tags();return true}return false}
+self.unfocus=unfocus;self.closeTop=closeTop;
 function restore(o){for(const[d,x]of Object.entries(o?.items||{}))if(okDate(d)&&!(d in pend)){R[d]=norm(x.v);pend[d]=str(x.base)}}
 function open(){if($('fs').disabled){$('fs').disabled=$('fs2').disabled=false;if(!Object.keys(pend).length||!ready)idle()}}
 function onData(s){if(s.metadata.fromCache&&ready)return;
