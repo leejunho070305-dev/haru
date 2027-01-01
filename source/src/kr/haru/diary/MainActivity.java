@@ -10,7 +10,6 @@ import java.util.*;
 
 public class MainActivity extends Activity {
   static final String HOST = "appassets.androidplatform.net";
-  static java.lang.ref.WeakReference<MainActivity> live;
   WebView w; ValueCallback<Uri[]> pick; String saveText; volatile String view = "";
 
   @Override protected void onCreate(Bundle b) {
@@ -45,27 +44,9 @@ public class MainActivity extends Activity {
         return true;
       }
     });
-    live = new java.lang.ref.WeakReference<MainActivity>(this);
     bars(); setContentView(w); w.loadUrl("https://" + HOST + "/index.html");
     AlarmReceiver.channel(this); AlarmReceiver.schedule(this);
     if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission("android.permission.POST_NOTIFICATIONS") != 0) requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 3);
-  }
-
-  /** 앱이 켜져 있을 때 결제 알림이 오면 화면에 바로 알린다. */
-  static void payArrived() {
-    final MainActivity a = live == null ? null : live.get();
-    if (a != null) a.runOnUiThread(new Runnable() { public void run() { if (!a.isDestroyed()) a.w.evaluateJavascript("self.payNew&&payNew()", null); } });
-  }
-  static final java.util.regex.Pattern BANK = java.util.regex.Pattern.compile("은행|뱅크|뱅킹|카드|페이|머니|토스|bank|card|toss|신협|새마을금고|농협|수협|우체국|저축|증권|월렛|wallet|메시지|메세지|messages", java.util.regex.Pattern.CASE_INSENSITIVE);
-  org.json.JSONObject app(String pkg) throws Exception {
-    android.content.pm.PackageManager m = getPackageManager(); org.json.JSONObject o = new org.json.JSONObject().put("p", pkg);
-    try {
-      android.content.pm.ApplicationInfo i = m.getApplicationInfo(pkg, 0); o.put("n", m.getApplicationLabel(i).toString());
-      android.graphics.Bitmap b = android.graphics.Bitmap.createBitmap(84, 84, android.graphics.Bitmap.Config.ARGB_8888); android.graphics.drawable.Drawable d = m.getApplicationIcon(i);
-      d.setBounds(0, 0, 84, 84); d.draw(new android.graphics.Canvas(b)); ByteArrayOutputStream z = new ByteArrayOutputStream(); b.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, z);
-      o.put("i", android.util.Base64.encodeToString(z.toByteArray(), android.util.Base64.NO_WRAP));
-    } catch (android.content.pm.PackageManager.NameNotFoundException e) { o.put("n", pkg); }
-    return o;
   }
 
   /** 폰의 다크 모드와 상관없이 앱에서 고른 배경색을 쓴다. */
@@ -109,35 +90,6 @@ public class MainActivity extends Activity {
     @JavascriptInterface public void setAlarm(boolean on, int h, int m) { AlarmReceiver.pref(MainActivity.this).edit().putBoolean("on", on).putInt("h", h).putInt("m", m).apply(); AlarmReceiver.schedule(MainActivity.this); }
     @JavascriptInterface public void setWritten(String d) { AlarmReceiver.pref(MainActivity.this).edit().putString("written", d).apply(); }
     @JavascriptInterface public String alarm() { SharedPreferences p = AlarmReceiver.pref(MainActivity.this); return "{\"on\":" + p.getBoolean("on", true) + ",\"h\":" + p.getInt("h", 21) + ",\"m\":" + p.getInt("m", 0) + "}"; }
-    @JavascriptInterface public String payState() {
-      try {
-        org.json.JSONArray a = new org.json.JSONArray(); for (String x : PayListener.apps(MainActivity.this)) a.put(app(x));
-        return new org.json.JSONObject().put("access", PayListener.access(MainActivity.this)).put("on", AlarmReceiver.pref(MainActivity.this).getBoolean("payOn", false)).put("apps", a).toString();
-      } catch (Exception e) { return "{\"access\":false,\"on\":false,\"apps\":[]}"; }
-    }
-    @JavascriptInterface public void paySet(boolean on, String apps) {
-      try { org.json.JSONArray a = new org.json.JSONArray(apps); Set<String> s = new LinkedHashSet<String>(); for (int i = 0; i < a.length() && i < 30; i++) s.add(a.getString(i)); AlarmReceiver.pref(MainActivity.this).edit().putBoolean("payOn", on).putStringSet("payApps", s).apply(); } catch (org.json.JSONException e) { }
-    }
-    /** 찾는 말이 없으면 돈 관련 앱과 문자 앱만, 있으면 이름에 그 말이 든 앱을 돌려준다. */
-    @JavascriptInterface public String payApps(String q) {
-      org.json.JSONArray a = new org.json.JSONArray();
-      try {
-        String k = q.trim().toLowerCase(Locale.ROOT); android.content.pm.PackageManager m = getPackageManager(); TreeMap<String, String> f = new TreeMap<String, String>();
-        for (android.content.pm.ResolveInfo r : m.queryIntentActivities(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER), 0)) {
-          String n = r.loadLabel(m).toString(), p = r.activityInfo.packageName; if (p.equals(getPackageName())) continue;
-          if (k.isEmpty() ? BANK.matcher(n).find() : n.toLowerCase(Locale.ROOT).contains(k)) f.put(n + "|" + p, p);
-        }
-        int c = 0; for (String p : new LinkedHashSet<String>(f.values())) { if (c++ >= 30) break; a.put(app(p)); }
-      } catch (Exception e) { android.util.Log.e("haru", "apps", e); }
-      return a.toString();
-    }
-    @JavascriptInterface public void payOpen() { open(new Intent("android.settings.ACTION_NOTIFICATION_LISTENER_SETTINGS")); }
-    @JavascriptInterface public void payInfo() { open(new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + getPackageName()))); }
-    void open(final Intent i) { runOnUiThread(new Runnable() { public void run() { try { startActivity(i); } catch (ActivityNotFoundException e) { } } }); }
-    @JavascriptInterface public String payTake() { synchronized (PayListener.LOCK) { return AlarmReceiver.pref(MainActivity.this).getString("payQ", "[]"); } }
-    @JavascriptInterface public void payDone(int n) {
-      synchronized (PayListener.LOCK) { try { SharedPreferences p = AlarmReceiver.pref(MainActivity.this); org.json.JSONArray q = new org.json.JSONArray(p.getString("payQ", "[]")), k = new org.json.JSONArray(); for (int i = n; i < q.length(); i++) k.put(q.get(i)); p.edit().putString("payQ", k.toString()).commit(); } catch (org.json.JSONException e) { } }
-    }
     @JavascriptInterface public String view() { String v = view; view = ""; return v; }
   }
 }
