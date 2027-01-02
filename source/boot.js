@@ -2,7 +2,7 @@
    받은 코드는 도장(전자서명)이 맞을 때만 쓴다. 저장소가 뚫려도 가짜는 안 들어온다.
    새 코드가 제대로 안 열리면 그 버전은 버리고 기기에 들어 있던 버전으로 연다. */
 (()=>{
-const BUILT=__VER__,URL_=self.CODE_URL||'https://raw.githubusercontent.com/todayish-app/todayish-app.github.io/main/__FILE__',T0=Date.now();
+const APKV=__APK__,BUILT=__VER__,URL_=self.CODE_URL||'https://raw.githubusercontent.com/todayish-app/todayish-app.github.io/main/__FILE__',T0=Date.now();
 const get=k=>{try{return localStorage.getItem(k)}catch{return null}},set=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v);return true}catch{return false}};
 const ver=c=>{const a=/^<!--haru (\d+)-->/.exec(c||''),b=/<!--end (\d+)-->\s*$/.exec(c||'');return a&&b&&a[1]===b[1]?+a[1]:0};
 const raw=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
