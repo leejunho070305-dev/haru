@@ -1,5 +1,5 @@
-<!--haru 1798891458-->
-<!--sig rYme2cjSyIYE2ZNmPhBZH2WUOmvk0Q7Un+HgDCcxLr8q8+uB+JA7TRtPr0BEuaTpTytTrO8zUsliBMhWI83xBQ==-->
+<!--haru 1798892302-->
+<!--sig y0P5vSR5Hhoc1aJJOBvs+TPsZOGQK3V0tzpcsctiyle0Z8Bm6hDn5vkguW6Ot0enWML1GNt6BiIDpUEnzTok6w==-->
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22140%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M244%20244H116a128%20128%200%200%201%20128-128Z%22%20fill%3D%22%23ffc42e%22/%3E%3Cpath%20d%3D%22M268%20244V116h64a64%2064%200%200%201%200%20128Z%22%20fill%3D%22%2317203f%22/%3E%3Cpath%20d%3D%22M244%20268v64a64%2064%200%201%201-64-64Z%22%20fill%3D%22%23ff8fab%22/%3E%3Cpath%20d%3D%22M268%20268h128a128%20128%200%200%201-128%20128Z%22%20fill%3D%22%2335b985%22/%3E%3C/svg%3E">
@@ -397,6 +397,7 @@ mark{background:none;color:inherit}
 #rw h3{margin:18px 0 8px 4px!important}#rwk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:20px}#rwk button{border:0;background:var(--soft);border-radius:14px;padding:11px 2px 8px;display:grid;justify-items:center;gap:6px;font-size:13.5px;font-weight:600}#rwk span{display:flex}#rwk i{width:17px;height:17px;border-radius:50%;box-shadow:0 0 0 1.5px var(--soft)}#rwk i+i{margin-left:-4px}#rwk [aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink)}
 </style>
 <script>
+self.TODAYISH="1.0";
 /* 독립 앱용 저장소와 동기화. 화면(index.html)은 claude.use(...)를 부르고, 여기서 기기 저장소(IndexedDB)와 Firebase로 이어 준다. */
 (()=>{
 const HOST=self.SYNC_HOSTS||{id:'https://identitytoolkit.googleapis.com',tok:'https://securetoken.googleapis.com',fs:'https://firestore.googleapis.com'};
@@ -504,7 +505,7 @@ service cloud.firestore {
  $('p-ver').innerHTML=`<div id="s-ver"><div class="b"><div class="r"><span>지금 버전<small id="s-vt"></small></span></div><button class="r" id="s-vb"><span>새 버전 확인</span></button></div></div>`;
  const st=document.createElement('style');st.textContent='#s-in input,#a-t{width:100%;min-height:46px;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--ink);font:inherit;padding:0 12px;margin-bottom:8px}#a-t{width:150px;margin:0;border:0;text-align:right;padding:0}header{gap:10px}.sy0{margin:0 4px 14px!important}.sy{list-style:none;margin:0 0 6px;padding:0;display:grid;gap:8px}.sy li{display:flex;gap:12px;background:var(--soft);border-radius:20px;padding:14px 16px}.sy li>i{flex:none;width:27px;height:27px;border-radius:50%;background:var(--ink);color:var(--card);font-style:normal;font-weight:700;font-size:14.5px;display:grid;place-items:center}.sy b{font-size:16.5px}.sy p{font-size:15px;line-height:1.55;color:var(--sub);margin-top:2px}.sy em{font-style:normal;font-weight:700;color:var(--ink)}.sy .ad{margin-top:9px}#s-in{margin-top:14px}#s-in textarea{width:100%;border:0;border-radius:14px;padding:13px 14px;font-size:14px;margin-bottom:8px;min-height:84px}#s-in input{border:0!important;border-radius:14px!important;min-height:50px!important}#s-in .k,#s-cp{width:100%;min-height:52px;border-radius:16px;font-weight:700;font-size:16px}#s-msg{color:var(--out);margin:8px 4px 0;font-size:14.5px}#s-err{color:var(--out)!important}#s-out{display:block;margin:10px auto 0}#s-who{font-weight:600;line-height:1.45}';document.head.append(st);
  $('s-in').onsubmit=async e=>{e.preventDefault();$('s-go').disabled=true;$('s-msg').textContent='연결하는 중';try{await login($('s-cfg').value,$('s-mail').value,$('s-pw').value,sy===2);syn(0);$('s-msg').textContent='';$('s-pw').value=$('s-cfg').value=''}catch(x){$('s-msg').textContent=x.status===-1?x.code:x.status===0&&x.code!=='OFFLINE'?x.code:why(x)}$('s-go').disabled=false;panel()};
- if(self.haruUpdate){const U=self.haruUpdate,d=new Date(U.version*1000),f=d.toLocaleString('ko-KR',{month:'long',day:'numeric',hour:'numeric',minute:'2-digit'});$('s-vt').textContent=f+' 버전';$('s-vb').onclick=async()=>{$('s-vt').textContent='확인하는 중이에요';const x=await U.check();$('s-vt').textContent=f+' 버전 · '+(x==='same'?'최신이에요':x==='new'?'새 버전을 받았어요':'확인하지 못했어요. 인터넷을 확인해 주세요')}}
+ if(self.haruUpdate){const U=self.haruUpdate,f='Todayish '+self.TODAYISH,nw=n=>n&&n!==self.TODAYISH?n+('2459'.includes(n.at(-1))?'를':'을'):'새 버전을';$('s-vt').textContent=f;$('s-vb').onclick=async()=>{$('s-vt').textContent='확인하는 중이에요';const x=await U.check();$('s-vt').textContent=f+' · '+(x==='same'?'최신이에요':x==='new'?nw(U.next)+' 받았어요':'확인하지 못했어요. 인터넷을 확인해 주세요')}}
  $('s-now').onclick=()=>{err='';sync()};$('s-out').onclick=logout;
  if(N){const a=JSON.parse(N.alarm());$('a-on').checked=a.on;$('a-t').value=String(a.h).padStart(2,'0')+':'+String(a.m).padStart(2,'0');const set=()=>{const[x,y]=($('a-t').value||'21:00').split(':');N.setAlarm($('a-on').checked,+x,+y)};$('a-on').onchange=$('a-t').onchange=set;
   const today=()=>{const d=new Date;return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};subs.push(()=>{const t=today();N.setWritten(mem[t]?.v?.text?.trim()?t:'')})}
@@ -845,7 +846,7 @@ $('deco').onclick=()=>{if(!pgs.length&&!$('fs').disabled)openPg('main')};$('pgb'
 for(const e of document.querySelectorAll('#pg .nat'))e.hidden=!N;
 $('fbk').onclick=e=>{const b=e.target.closest('button');if(b)for(const x of $('fbk').children)x.setAttribute('aria-pressed',x===b)};
 $('fbs').onclick=async()=>{const B=$('fbs');if(B.disabled)return;const t=$('fbt').value.trim();if(!t){toast('내용을 적어주세요');$('fbt').focus();return}
- const q=new URLSearchParams({'entry.2131068905':$('fbk').querySelector('[aria-pressed=true]').textContent,'entry.149857832':$('fbn').checked&&me().n||'','entry.1555366757':(N?'폰 ':'컴퓨터 ')+(self.haruUpdate?.version?new Date(self.haruUpdate.version*1000).toLocaleString('ko-KR',{month:'long',day:'numeric',hour:'numeric',minute:'2-digit'}):''),'entry.930140616':t}),K=new AbortController,T=setTimeout(()=>K.abort(),12000);B.disabled=true;B.textContent='보내는 중';
+ const q=new URLSearchParams({'entry.2131068905':$('fbk').querySelector('[aria-pressed=true]').textContent,'entry.149857832':$('fbn').checked&&me().n||'','entry.1555366757':(N?'폰 ':'컴퓨터 ')+(self.TODAYISH||''),'entry.930140616':t}),K=new AbortController,T=setTimeout(()=>K.abort(),12000);B.disabled=true;B.textContent='보내는 중';
  try{await fetch('https://docs.google.com/forms/d/e/1FAIpQLSeLENWfbh7fglpLo-dGN1nJ8FUsT2Z2p8qJTNnc6_J_1zEV8g/formResponse',{method:'POST',mode:'no-cors',credentials:'omit',body:q,signal:K.signal});$('fbt').value='';if(pgs.at(-1)==='fb')backPg();toast('의견을 보냈어요. 고마워요')}
  catch{toast('인터넷이 안 돼서 못 보냈어요. 적은 글은 그대로 있어요')}finally{clearTimeout(T);B.disabled=false;B.textContent='보내기'}};
 // ---- AI랑 일정 나누기: 폰 앱이 노션 표와 맞춘다. 여기서는 보낼 목록을 만들고, 부탁한 일정을 보여준다.
@@ -1102,4 +1103,4 @@ self.claude?.hot?.snapshot?.(()=>({cur,view,drafts:drafts(),money:{...F,a:$('amt
 self.claude?.hot?.ready?claude.hot.ready(start):start(self.claude?.hot?.data);
 }</script>
 </body></html>
-<!--end 1798891458-->
+<!--end 1798892302-->

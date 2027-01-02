@@ -3,7 +3,7 @@
 const VER=__VER__,D=document,ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1,app=navigator.standalone===true||matchMedia('(display-mode:standalone)').matches;
 let found=0,busy=null,last=Date.now();
 function bar(){if(D.getElementById('hb'))return;const b=D.createElement('button');b.id='hb';b.textContent='새 버전이 나왔어요. 눌러서 적용하기';b.style.cssText='position:fixed;z-index:99;left:50%;top:calc(12px + env(safe-area-inset-top,0px));transform:translateX(-50%);min-height:44px;padding:0 18px;border:0;border-radius:22px;background:var(--ink,#1c1c1c);color:var(--bg,#fff);font:600 15px/1.3 inherit;font-family:inherit;white-space:nowrap';b.onclick=()=>{b.disabled=true;setTimeout(()=>location.reload(),900)};D.body.append(b)}
-const check=()=>busy||=(async()=>{last=Date.now();try{const r=await fetch('./?v='+last,{cache:'no-store'});if(!r.ok)return'fail';const v=+(/^<!--haru (\d+)-->/.exec(await r.text())||[])[1]||0;if(!v)return'fail';if(v<=VER)return'same';found=v;bar();return'new'}catch{return'fail'}finally{busy=null}})();
+const check=()=>busy||=(async()=>{last=Date.now();try{const r=await fetch('./?v='+last,{cache:'no-store'});if(!r.ok)return'fail';const c=await r.text(),v=+(/^<!--haru (\d+)-->/.exec(c)||[])[1]||0;if(!v)return'fail';if(v<=VER)return'same';found=v;self.haruUpdate.next=(/self\.TODAYISH="([\d.]+)"/.exec(c)||[])[1];bar();return'new'}catch{return'fail'}finally{busy=null}})();
 self.haruUpdate={version:VER,check};
 D.addEventListener('visibilitychange',()=>{if(!D.hidden&&Date.now()-last>120000)check()});
 navigator.serviceWorker?.register('sw.js').catch(()=>{});navigator.storage?.persist?.().catch(()=>{});

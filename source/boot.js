@@ -18,7 +18,7 @@ const alive=()=>{const f=document.getElementById('fs');return !!f&&!f.disabled};
 function bar(){if(document.getElementById('hb'))return;const b=document.createElement('button');b.id='hb';b.textContent='새 버전이 나왔어요. 눌러서 적용하기';b.style.cssText='position:fixed;z-index:99;left:50%;top:12px;transform:translateX(-50%);min-height:44px;padding:0 18px;border:0;border-radius:22px;background:var(--ink,#1c1c1c);color:var(--bg,#fff);font:600 15px/1.3 inherit;font-family:inherit;white-space:nowrap';b.onclick=()=>{b.disabled=true;setTimeout(()=>location.reload(),900)};document.body.append(b)}
 const check=()=>busy||=(async()=>{last=Date.now();try{const r=await fetch(URL_,{cache:'no-cache'});if(!r.ok)return'fail';const c=await r.text(),v=ver(c);if(!v)return'fail';
  if(v>now&&v!==found&&!await real(c))return'fail';
- if(v<=now||v===(+get('haru-bad')||0))return'same';if(v!==found){if(!set('haru-code',c))return'fail';set('haru-try',null);found=v}
+ if(v<=now||v===(+get('haru-bad')||0))return'same';if(v!==found){if(!set('haru-code',c))return'fail';set('haru-try',null);found=v;self.haruUpdate.next=(/self\.TODAYISH="([\d.]+)"/.exec(c)||[])[1]}
  if(!touched&&Date.now()-T0<15000)location.reload();else bar();return'new'}catch{return'fail'}finally{busy=null}})();
 self.haruUpdate={version:now,check:()=>{touched=true;return check()}};
 function after(){

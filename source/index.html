@@ -723,7 +723,7 @@ $('deco').onclick=()=>{if(!pgs.length&&!$('fs').disabled)openPg('main')};$('pgb'
 for(const e of document.querySelectorAll('#pg .nat'))e.hidden=!N;
 $('fbk').onclick=e=>{const b=e.target.closest('button');if(b)for(const x of $('fbk').children)x.setAttribute('aria-pressed',x===b)};
 $('fbs').onclick=async()=>{const B=$('fbs');if(B.disabled)return;const t=$('fbt').value.trim();if(!t){toast('내용을 적어주세요');$('fbt').focus();return}
- const q=new URLSearchParams({'entry.2131068905':$('fbk').querySelector('[aria-pressed=true]').textContent,'entry.149857832':$('fbn').checked&&me().n||'','entry.1555366757':(N?'폰 ':'컴퓨터 ')+(self.haruUpdate?.version?new Date(self.haruUpdate.version*1000).toLocaleString('ko-KR',{month:'long',day:'numeric',hour:'numeric',minute:'2-digit'}):''),'entry.930140616':t}),K=new AbortController,T=setTimeout(()=>K.abort(),12000);B.disabled=true;B.textContent='보내는 중';
+ const q=new URLSearchParams({'entry.2131068905':$('fbk').querySelector('[aria-pressed=true]').textContent,'entry.149857832':$('fbn').checked&&me().n||'','entry.1555366757':(N?'폰 ':'컴퓨터 ')+(self.TODAYISH||''),'entry.930140616':t}),K=new AbortController,T=setTimeout(()=>K.abort(),12000);B.disabled=true;B.textContent='보내는 중';
  try{await fetch('https://docs.google.com/forms/d/e/1FAIpQLSeLENWfbh7fglpLo-dGN1nJ8FUsT2Z2p8qJTNnc6_J_1zEV8g/formResponse',{method:'POST',mode:'no-cors',credentials:'omit',body:q,signal:K.signal});$('fbt').value='';if(pgs.at(-1)==='fb')backPg();toast('의견을 보냈어요. 고마워요')}
  catch{toast('인터넷이 안 돼서 못 보냈어요. 적은 글은 그대로 있어요')}finally{clearTimeout(T);B.disabled=false;B.textContent='보내기'}};
 // ---- AI랑 일정 나누기: 폰 앱이 노션 표와 맞춘다. 여기서는 보낼 목록을 만들고, 부탁한 일정을 보여준다.
