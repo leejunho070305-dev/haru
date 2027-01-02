@@ -8,7 +8,7 @@ self.haruUpdate={version:VER,check};
 D.addEventListener('visibilitychange',()=>{if(!D.hidden&&Date.now()-last>120000)check()});
 navigator.serviceWorker?.register('sw.js').catch(()=>{});navigator.storage?.persist?.().catch(()=>{});
 // 위쪽 시계 있는 자리를 지금 화면 색에 맞춘다
-const paint=()=>{const c=getComputedStyle(D.body).getPropertyValue('--cv').trim()||getComputedStyle(D.documentElement).getPropertyValue('--cv').trim(),t=D.querySelector('meta[name=theme-color]');const ob=D.getElementById('ob');const v=ob&&!ob.hidden||D.getElementById('hmsc')?'#ffce54':c;if(v&&t.content!==v)t.content=v};
+const paint=()=>{const k=D.getElementById('app')?.dataset.v==='day'&&D.getElementById('pg')?.hidden?'--pg':'--cv',c=getComputedStyle(D.documentElement).getPropertyValue(k).trim(),t=D.querySelector('meta[name=theme-color]');const ob=D.getElementById('ob');const v=ob&&!ob.hidden||D.getElementById('hmsc')?'#ffce54':c;if(v&&t.content!==v)t.content=v};
 addEventListener('DOMContentLoaded',()=>{paint();setInterval(()=>{if(!D.hidden)paint()},400);
  // 사파리로 그냥 열면 기록이 따로 쌓이므로, 먼저 홈 화면에 추가하라고 알려준다
  let ok='';try{ok=sessionStorage.getItem('hi-ok')}catch{}
