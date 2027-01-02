@@ -722,23 +722,27 @@ const A=N&&N.aiState?N:null;let aiT,aiOne=false;const aiS=()=>{try{return A?JSON
 function aiList(){const H=aiHide(),t0=today(),lo=shift(t0,-7),L=new Set(Object.keys(R).filter(d=>d>=lo&&d!==CFG));for(let i=0;i<15;i++)L.add(shift(t0,i));const o=[];
  for(const d of[...L].sort()){const n={};for(const t of full(d)){const x=t.t.trim();if(!x)continue;const c=catOf(t);n[x]=(n[x]||0)+1;if(!H.includes(c.id))o.push({k:`${d}|${x}|${n[x]}`.slice(0,300),n:x,d,t:'할 일',c:c.n,x:t.d})}}
  if(!H.includes('*')){for(const x of get(CFG).ev)if(x.to>=lo)o.push({k:'e|'+x.id,n:x.n||'이름 없음',d:x.from,e:x.to,t:'긴 일정',c:'',x:false});for(const x of get(CFG).dday)if(x.d>=lo)o.push({k:'d|'+x.id,n:x.n||'이름 없음',d:x.d,t:'D-day',c:'',x:false})}return o.slice(0,400)}
-const aiSend=()=>{clearTimeout(aiT);if(A&&ready&&aiS().on)A.aiItems(JSON.stringify(aiList()))},aiLater=()=>{if(!A)return;clearTimeout(aiT);aiT=setTimeout(aiSend,4000)};
+const aiSend=()=>{clearTimeout(aiT);if(A&&ready&&aiS().on){A.aiItems(JSON.stringify(aiList()));const c=self.cloudCfg?.();A.aiCloud?.(c?JSON.stringify({...c,hide:aiHide()}):'')}},aiLater=()=>{if(!A)return;clearTimeout(aiT);aiT=setTimeout(aiSend,4000)};
 const aiDay=d=>{const x=dt(d);return`${x.getMonth()+1}월 ${x.getDate()}일 ${'일월화수목금토'[x.getDay()]}요일`},aiName=q=>{if(!/^\d\d:\d\d$/.test(q.h))return q.n;const h=+q.h.slice(0,2),m=+q.h.slice(3);return h+m?`${h<12?'오전':'오후'} ${h%12||12}시${m?' '+m+'분':''} ${q.n}`:q.n},aiDate=q=>okDate(q.d)?q.d:today(),aiCat=q=>cats().find(c=>c.n.trim()===q.c)||cats()[0];
 const josa=w=>{const c=w.charCodeAt(w.length-1)-44032;return c>=0&&c<11172?w+(c%28?'이':'가'):w+'가'};
-function aiCard(){const b=$('aic'),L=A&&ready?list(aiS().req):[];b.hidden=!L.length||view!=='day';if(b.hidden)return;const q=L[0],sig=JSON.stringify([q,L.length]);if(b.dataset.s===sig)return;b.dataset.s=sig;const h=el('div','ah'),c=aiCat(q),n=el('p','an'),long=okDate(q.e)&&q.e>aiDate(q),g=Math.max(0,Math.floor((Date.now()-new Date(q.at))/6e4))||0;
+// 부탁과 답은 동기화로 기기끼리 나눈다. 노션과 연결된 폰이 부탁을 적어 두면, 컴퓨터에서 누른 답을 폰이 노션에 옮긴다.
+let aiRQ=[],aiAN=[];const aiReq=()=>{if(!ready)return[];const s=aiS();return s.on?list(s.req):aiRQ.filter(q=>!aiAN.some(a=>a.p===q.p))};
+const aiDoc=(id,v)=>{if(col)col.doc(id).set(v).catch(()=>{})};
+function aiShare(){if(!ready||!col||!self.cloudCfg?.())return;const s=aiS();if(!s.on)return;let did=false;const Q=list(s.req);for(const a of aiAN)if(Q.some(q=>q.p===a.p)&&(!a.ok||Date.now()-a.at>6e4||aiList().some(x=>x.k===a.k))){A.aiAnswer(a.p,!!a.ok,str(a.k));did=true}if(did){aiSend();A.aiSync()}const L=did?list(aiS().req):Q;if(JSON.stringify(L)!==JSON.stringify(aiRQ)){aiRQ=L;aiDoc('ai-req',{req:L})}}
+function aiCard(){const b=$('aic'),L=aiReq();b.hidden=!L.length||view!=='day';if(b.hidden)return;const q=L[0],sig=JSON.stringify([q,L.length]);if(b.dataset.s===sig)return;b.dataset.s=sig;const h=el('div','ah'),c=aiCat(q),n=el('p','an'),long=okDate(q.e)&&q.e>aiDate(q),g=Math.max(0,Math.floor((Date.now()-new Date(q.at))/6e4))||0;
  h.append(el('span','',`${josa(q.w||'AI')} 부탁한 일정`),el('small','',L.length>1?`${L.length}개 기다려요`:g<5?'방금':g<60?g+'분 전':g<1440?Math.floor(g/60)+'시간 전':Math.floor(g/1440)+'일 전'));n.append(long?`${aiDay(aiDate(q))}부터 ${aiDay(q.e)}까지`:okDate(q.d)?aiDay(q.d):'날짜가 없어서 오늘로 넣어요');if(!long){const i=el('i');i.style.setProperty('--c',c.c);n.append(i,c.n)}
  const B=el('div','ab'),y=el('button','','넣기'),x=el('button','','안 넣기');y.dataset.y='1';B.append(y,x);b.replaceChildren(h,el('p','aw',aiName(q)),n,...(q.m?[el('p','an',q.m)]:[]),B)}
-$('aic').onclick=e=>{const b=e.target.closest('button');if(!b||$('fs').disabled)return;const q=list(aiS().req)[0];if(!q||JSON.parse($('aic').dataset.s||'[{}]')[0].p!==q.p)return aiCard();if(!b.dataset.y){A.aiAnswer(q.p,false,'');A.aiSync();aiCard();return toast('안 넣었어요')}
+$('aic').onclick=e=>{const b=e.target.closest('button');if(!b||$('fs').disabled)return;const q=aiReq()[0],near=aiS().on;if(!q||JSON.parse($('aic').dataset.s||'[{}]')[0].p!==q.p)return aiCard();const done=(y,k)=>{if(near){A.aiAnswer(q.p,y,k);if(y)aiSend();A.aiSync();aiShare()}else{aiAN=[...aiAN.filter(a=>Date.now()-a.at<6048e5),{p:q.p,ok:y,k,at:Date.now()}];aiDoc('ai-ans',{ans:aiAN})}};if(!b.dataset.y){done(false,'');aiCard();return toast('안 넣었어요')}
  const d=aiDate(q),n=aiName(q).slice(0,100);let k;if(okDate(q.e)&&q.e>d){const id=rid();setCfg(v=>v.ev.push({id,n:n.slice(0,30),k:'',c:aiCat(q).c,from:d,to:q.e}));k='e|'+id}else{const v=norm(get(d));v.tasks=full(d);v.tasks.push({t:n,d:false,s:false,k:aiCat(q).id,r:''});k=`${d}|${n}|${v.tasks.filter(t=>t.t.trim()===n).length}`.slice(0,300);putT(d,v)}
- A.aiAnswer(q.p,true,k);aiSend();A.aiSync();if(d===cur)fields();marks();aiCard();toast(`${aiDay(d)}에 넣었어요`)};
+ flush();done(true,k);if(d===cur)fields();marks();aiCard();toast(`${aiDay(d)}에 넣었어요`)};
 function aiPage(){if(!A)return;const s=aiS(),on=s.on&&(s.ok||!aiOne),t=new Date(s.last),H=aiHide();if(s.ok||!s.on&&!s.busy)aiOne=false;$('rv-ai').textContent=!s.on?'꺼짐':s.err?'확인 필요':s.req?.length?`기다리는 것 ${s.req.length}`:'켜짐';$('ai0').hidden=on;$('ai1').hidden=!on;$('aig').disabled=!!s.busy;$('aim').className=s.busy?'w':'';$('aim').textContent=on?'':s.busy?'연결하는 중이에요':s.err||'';if(!on)return;
  $('ail').className=s.err&&!s.busy?'e':'';$('ail').textContent=s.busy?'옮기는 중이에요':s.err||(s.last?`${key(t)===today()?'오늘':`${t.getMonth()+1}월 ${t.getDate()}일`} ${t.toLocaleTimeString('ko-KR',{hour:'numeric',minute:'2-digit'})}에 맞췄어요`:'');$('ain').disabled=!!s.busy;$('aia').checked=s.auto;$('air').textContent=s.req?.length?`기다리는 것 ${s.req.length}`:'지금은 없어요';
  const C=[...cats().map(c=>[c.id,c.n,c.c]),['*','긴 일정, D-day','']],g=JSON.stringify([C,H]);if($('aic0').dataset.s!==g){$('aic0').dataset.s=g;$('aic0').replaceChildren(...C.map(([id,n,c])=>{const l=el('label','r'),w=el('span'),i=el('input');if(c){const u=el('i');u.style.setProperty('--c',c);w.append(u)}w.append(n||'이름 없음');i.type='checkbox';i.role='switch';i.setAttribute('role','switch');i.dataset.c=id;i.checked=!H.includes(id);l.append(w,i);return l}))}}
-if(A){$('r-ai').hidden=false;self.aiGot=()=>{aiCard();aiPage()};self.openAi=()=>{while(pgs.length)backPg();$('v-day').click();scrollTo(0,0);aiCard()};
+if(A){$('r-ai').hidden=false;self.aiGot=()=>{aiShare();aiCard();aiPage()};self.openAi=()=>{while(pgs.length)backPg();$('v-day').click();scrollTo(0,0);aiCard()};
  $('aig').onclick=()=>{aiOne=true;const e=A.aiOn($('aik').value);if(e){aiOne=false;$('aim').className='';$('aim').textContent=e;return}$('aik').value='';aiSend();aiPage()};$('ain').onclick=()=>{aiSend();A.aiSync();aiPage()};$('aia').onchange=e=>A.aiAuto(e.target.checked);
  $('aic0').onchange=e=>{const c=e.target.dataset.c,H=aiHide().filter(x=>x!==c);if(!e.target.checked)H.push(c);localStorage.setItem('ai-off',JSON.stringify(H));aiLater()};
- $('aiw').onclick=()=>{if(list(aiS().req).length)openAi();else toast('아직 부탁한 일정이 없어요')};$('aix').onclick=()=>{A.aiOff();aiCard();aiPage();toast('연결을 끊었어요. 노션 표는 그대로 남아 있어요')};
- document.addEventListener('visibilitychange',()=>{if(!document.hidden&&aiS().on){aiSend();A.aiSync()}});setInterval(()=>{if(!document.hidden&&aiS().on)A.aiSync()},60000)}
+ $('aiw').onclick=()=>{if(list(aiS().req).length)openAi();else toast('아직 부탁한 일정이 없어요')};$('aix').onclick=()=>{A.aiOff();if(aiRQ.length){aiRQ=[];aiDoc('ai-req',{req:[]})}aiCard();aiPage();toast('연결을 끊었어요. 노션 표는 그대로 남아 있어요')};
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&aiS().on){aiSend();A.aiSync()}});setInterval(()=>{if(!document.hidden&&aiS().on){A.aiSync();aiShare()}},60000)}
 self.pageBack=()=>{if(!pgs.length)return false;backPg();return true};self.pageInfo=pageInfo;
 
 let store=null;$('pb').onclick=()=>$('pfile').click();
@@ -875,10 +879,10 @@ self.unfocus=unfocus;self.closeTop=closeTop;
 function restore(o){for(const[d,x]of Object.entries(o?.items||{}))if(okDate(d)&&!(d in pend)){R[d]=norm(x.v);pend[d]=str(x.base)}}
 function open(){if($('fs').disabled){$('fs').disabled=$('fs2').disabled=false;if(!Object.keys(pend).length||!ready)idle()}}
 function onData(s){if(s.metadata.fromCache&&ready)return;
- const now=()=>J(get(cur))+J(get(CFG)),before=now(),next={};for(const x of s.docs)if(okDate(x.id))next[x.id]=norm(x.data());
+ const now=()=>J(get(cur))+J(get(CFG)),before=now(),next={};for(const x of s.docs)if(okDate(x.id))next[x.id]=norm(x.data());else if(x.id==='ai-req')aiRQ=list(x.data().req).filter(q=>str(q?.p)&&str(q.n)).map(q=>({...q,n:q.n.slice(0,60)}));else if(x.id==='ai-ans')aiAN=list(x.data().ans).filter(a=>str(a?.p));
  if(!ready&&!s.metadata.fromCache){for(const d of Object.keys(pend)){const r=next[d];if(r&&J(r)!==pend[d]&&J(r)!==J(R[d]))next[d]=merge(r,R[d]);else next[d]=R[d]}R=next;ready=true;clearTimeout(late);keep();open();if(Object.keys(pend).length)flush();else idle();}
  else{for(const d of Object.keys(pend))next[d]=R[d];R=next}
- if(now()!==before)fields();marks()}
+ if(now()!==before)fields();marks();aiShare()}
 const late=setTimeout(()=>{if(!ready)open()},10000);
 async function connect(){if(!self.claude?.use){open();return}
  claude.use('assets').then(a=>{store=a;$('pb').hidden=!a}).catch(()=>{});

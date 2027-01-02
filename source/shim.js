@@ -25,6 +25,7 @@ function merge3(b,l,r){if(!l)return b&&canon(b)===canon(r)?null:r;if(!r)return b
   else if(k==='text'||k==='memo')o[k]=!L?R:!R?L:joinText(B||'',L,R);
   else if(k==='tasks')o[k]=list3(B,L,R,t=>t.r||t.t);
   else if(k==='tags'||k==='hb')o[k]=!L?R:!R?L:list3(B,L,R,x=>x);
+  else if(k==='req'||k==='ans')o[k]=list3(B,L,R,x=>x.p);
   else if(k==='off')o[k]=[...new Set([...L,...R])];
   else if(['money','cats','rep','dday','fix','hab','ev'].includes(k))o[k]=!L?R:!R?L:list3(B,L,R,x=>x.id);
   else if(k==='fx'||k==='names')o[k]={...R,...L};
@@ -67,7 +68,8 @@ async function login(txt,mail,pw,old){await loaded;const key=/apiKey["'\s:=]+["'
  const fresh=meta.auth?.uid!==j.localId||meta.cfg?.pid!==cfg.pid;await setMeta('cfg',cfg);await setMeta('auth',{uid:j.localId,mail:j.email||b.email,rt:j.refreshToken});acc=j.idToken;accEnd=Date.now()+(+j.expiresIn-120)*1000;
  if(fresh){await setMeta('cursor',null);for(const r of Object.values(mem)){r.ut=null;r.base=null;r.dirty=!!r.v;await put('docs',r)}for(const p of await all('photos')){p.dirty=true;await put('photos',p)}}
  err='';await sync();if(err)throw new E(err,-1)}
-async function logout(){await setMeta('auth',null);acc=null;show('off')}
+self.cloudCfg=()=>on()?{key:meta.cfg.key,pid:meta.cfg.pid,uid:meta.auth.uid,rt:meta.auth.rt}:null;
+async function logout(){self.Haru?.aiCloud?.('');await setMeta('auth',null);acc=null;show('off')}
 // ---- 사진
 const b64=b=>new Promise((ok,no)=>{const r=new FileReader;r.onload=()=>ok(r.result.split(',')[1]);r.onerror=()=>no(r.error);r.readAsDataURL(b)});
 async function small(blob){let q=.8,max=1400,b=blob;for(let i=0;i<6&&b.size>680000;i++){const im=await createImageBitmap(blob),k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);b=await new Promise(r=>c.toBlob(r,'image/jpeg',q));q-=.08;max-=140}return b}

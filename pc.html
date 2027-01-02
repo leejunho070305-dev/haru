@@ -1,4 +1,4 @@
-<!--haru 1798849369-->
+<!--haru 1798851782-->
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22nv%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2334488a%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23141d3d%22/%3E%3C/linearGradient%3E%3ClinearGradient%20id%3D%22wh%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fff%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23dbe3f7%22/%3E%3C/linearGradient%3E%3ClinearGradient%20id%3D%22yb%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23ffdb70%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ffbe3d%22/%3E%3C/linearGradient%3E%3CclipPath%20id%3D%22rr%22%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22140%22/%3E%3C/clipPath%3E%3C/defs%3E%3Cg%20clip-path%3D%22url%28%23rr%29%22%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20fill%3D%22url%28%23nv%29%22/%3E%3Cg%20transform%3D%22translate%28256%20258%29%20scale%281.1%29%20translate%28-256%20-247%29%22%3E%3Cg%3E%3Crect%20x%3D%22104%22%20y%3D%22112%22%20width%3D%22304%22%20height%3D%22300%22%20rx%3D%2276%22%20fill%3D%22url%28%23wh%29%22/%3E%3C/g%3E%3Cpath%20d%3D%22M104%20196v-8a76%2076%200%200%201%2076%20-76h152a76%2076%200%200%201%2076%2076v8Z%22%20fill%3D%22url%28%23yb%29%22/%3E%3Crect%20x%3D%22175%22%20y%3D%2280%22%20width%3D%2228%22%20height%3D%2266%22%20rx%3D%2214%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%22309%22%20y%3D%2280%22%20width%3D%2228%22%20height%3D%2266%22%20rx%3D%2214%22%20fill%3D%22%23fff%22/%3E%3Cellipse%20cx%3D%22206%22%20cy%3D%22268%22%20rx%3D%2216%22%20ry%3D%2223%22%20fill%3D%22%231d294b%22/%3E%3Cellipse%20cx%3D%22306%22%20cy%3D%22268%22%20rx%3D%2216%22%20ry%3D%2223%22%20fill%3D%22%231d294b%22/%3E%3Cpath%20d%3D%22M210%20322q46%2046%2092%200%22%20fill%3D%22none%22%20stroke%3D%22%231d294b%22%20stroke-width%3D%2222%22%20stroke-linecap%3D%22round%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
@@ -419,6 +419,7 @@ function merge3(b,l,r){if(!l)return b&&canon(b)===canon(r)?null:r;if(!r)return b
   else if(k==='text'||k==='memo')o[k]=!L?R:!R?L:joinText(B||'',L,R);
   else if(k==='tasks')o[k]=list3(B,L,R,t=>t.r||t.t);
   else if(k==='tags'||k==='hb')o[k]=!L?R:!R?L:list3(B,L,R,x=>x);
+  else if(k==='req'||k==='ans')o[k]=list3(B,L,R,x=>x.p);
   else if(k==='off')o[k]=[...new Set([...L,...R])];
   else if(['money','cats','rep','dday','fix','hab','ev'].includes(k))o[k]=!L?R:!R?L:list3(B,L,R,x=>x.id);
   else if(k==='fx'||k==='names')o[k]={...R,...L};
@@ -461,7 +462,8 @@ async function login(txt,mail,pw,old){await loaded;const key=/apiKey["'\s:=]+["'
  const fresh=meta.auth?.uid!==j.localId||meta.cfg?.pid!==cfg.pid;await setMeta('cfg',cfg);await setMeta('auth',{uid:j.localId,mail:j.email||b.email,rt:j.refreshToken});acc=j.idToken;accEnd=Date.now()+(+j.expiresIn-120)*1000;
  if(fresh){await setMeta('cursor',null);for(const r of Object.values(mem)){r.ut=null;r.base=null;r.dirty=!!r.v;await put('docs',r)}for(const p of await all('photos')){p.dirty=true;await put('photos',p)}}
  err='';await sync();if(err)throw new E(err,-1)}
-async function logout(){await setMeta('auth',null);acc=null;show('off')}
+self.cloudCfg=()=>on()?{key:meta.cfg.key,pid:meta.cfg.pid,uid:meta.auth.uid,rt:meta.auth.rt}:null;
+async function logout(){self.Haru?.aiCloud?.('');await setMeta('auth',null);acc=null;show('off')}
 // ---- 사진
 const b64=b=>new Promise((ok,no)=>{const r=new FileReader;r.onload=()=>ok(r.result.split(',')[1]);r.onerror=()=>no(r.error);r.readAsDataURL(b)});
 async function small(blob){let q=.8,max=1400,b=blob;for(let i=0;i<6&&b.size>680000;i++){const im=await createImageBitmap(blob),k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);b=await new Promise(r=>c.toBlob(r,'image/jpeg',q));q-=.08;max-=140}return b}
@@ -841,23 +843,27 @@ const A=N&&N.aiState?N:null;let aiT,aiOne=false;const aiS=()=>{try{return A?JSON
 function aiList(){const H=aiHide(),t0=today(),lo=shift(t0,-7),L=new Set(Object.keys(R).filter(d=>d>=lo&&d!==CFG));for(let i=0;i<15;i++)L.add(shift(t0,i));const o=[];
  for(const d of[...L].sort()){const n={};for(const t of full(d)){const x=t.t.trim();if(!x)continue;const c=catOf(t);n[x]=(n[x]||0)+1;if(!H.includes(c.id))o.push({k:`${d}|${x}|${n[x]}`.slice(0,300),n:x,d,t:'할 일',c:c.n,x:t.d})}}
  if(!H.includes('*')){for(const x of get(CFG).ev)if(x.to>=lo)o.push({k:'e|'+x.id,n:x.n||'이름 없음',d:x.from,e:x.to,t:'긴 일정',c:'',x:false});for(const x of get(CFG).dday)if(x.d>=lo)o.push({k:'d|'+x.id,n:x.n||'이름 없음',d:x.d,t:'D-day',c:'',x:false})}return o.slice(0,400)}
-const aiSend=()=>{clearTimeout(aiT);if(A&&ready&&aiS().on)A.aiItems(JSON.stringify(aiList()))},aiLater=()=>{if(!A)return;clearTimeout(aiT);aiT=setTimeout(aiSend,4000)};
+const aiSend=()=>{clearTimeout(aiT);if(A&&ready&&aiS().on){A.aiItems(JSON.stringify(aiList()));const c=self.cloudCfg?.();A.aiCloud?.(c?JSON.stringify({...c,hide:aiHide()}):'')}},aiLater=()=>{if(!A)return;clearTimeout(aiT);aiT=setTimeout(aiSend,4000)};
 const aiDay=d=>{const x=dt(d);return`${x.getMonth()+1}월 ${x.getDate()}일 ${'일월화수목금토'[x.getDay()]}요일`},aiName=q=>{if(!/^\d\d:\d\d$/.test(q.h))return q.n;const h=+q.h.slice(0,2),m=+q.h.slice(3);return h+m?`${h<12?'오전':'오후'} ${h%12||12}시${m?' '+m+'분':''} ${q.n}`:q.n},aiDate=q=>okDate(q.d)?q.d:today(),aiCat=q=>cats().find(c=>c.n.trim()===q.c)||cats()[0];
 const josa=w=>{const c=w.charCodeAt(w.length-1)-44032;return c>=0&&c<11172?w+(c%28?'이':'가'):w+'가'};
-function aiCard(){const b=$('aic'),L=A&&ready?list(aiS().req):[];b.hidden=!L.length||view!=='day';if(b.hidden)return;const q=L[0],sig=JSON.stringify([q,L.length]);if(b.dataset.s===sig)return;b.dataset.s=sig;const h=el('div','ah'),c=aiCat(q),n=el('p','an'),long=okDate(q.e)&&q.e>aiDate(q),g=Math.max(0,Math.floor((Date.now()-new Date(q.at))/6e4))||0;
+// 부탁과 답은 동기화로 기기끼리 나눈다. 노션과 연결된 폰이 부탁을 적어 두면, 컴퓨터에서 누른 답을 폰이 노션에 옮긴다.
+let aiRQ=[],aiAN=[];const aiReq=()=>{if(!ready)return[];const s=aiS();return s.on?list(s.req):aiRQ.filter(q=>!aiAN.some(a=>a.p===q.p))};
+const aiDoc=(id,v)=>{if(col)col.doc(id).set(v).catch(()=>{})};
+function aiShare(){if(!ready||!col||!self.cloudCfg?.())return;const s=aiS();if(!s.on)return;let did=false;const Q=list(s.req);for(const a of aiAN)if(Q.some(q=>q.p===a.p)&&(!a.ok||Date.now()-a.at>6e4||aiList().some(x=>x.k===a.k))){A.aiAnswer(a.p,!!a.ok,str(a.k));did=true}if(did){aiSend();A.aiSync()}const L=did?list(aiS().req):Q;if(JSON.stringify(L)!==JSON.stringify(aiRQ)){aiRQ=L;aiDoc('ai-req',{req:L})}}
+function aiCard(){const b=$('aic'),L=aiReq();b.hidden=!L.length||view!=='day';if(b.hidden)return;const q=L[0],sig=JSON.stringify([q,L.length]);if(b.dataset.s===sig)return;b.dataset.s=sig;const h=el('div','ah'),c=aiCat(q),n=el('p','an'),long=okDate(q.e)&&q.e>aiDate(q),g=Math.max(0,Math.floor((Date.now()-new Date(q.at))/6e4))||0;
  h.append(el('span','',`${josa(q.w||'AI')} 부탁한 일정`),el('small','',L.length>1?`${L.length}개 기다려요`:g<5?'방금':g<60?g+'분 전':g<1440?Math.floor(g/60)+'시간 전':Math.floor(g/1440)+'일 전'));n.append(long?`${aiDay(aiDate(q))}부터 ${aiDay(q.e)}까지`:okDate(q.d)?aiDay(q.d):'날짜가 없어서 오늘로 넣어요');if(!long){const i=el('i');i.style.setProperty('--c',c.c);n.append(i,c.n)}
  const B=el('div','ab'),y=el('button','','넣기'),x=el('button','','안 넣기');y.dataset.y='1';B.append(y,x);b.replaceChildren(h,el('p','aw',aiName(q)),n,...(q.m?[el('p','an',q.m)]:[]),B)}
-$('aic').onclick=e=>{const b=e.target.closest('button');if(!b||$('fs').disabled)return;const q=list(aiS().req)[0];if(!q||JSON.parse($('aic').dataset.s||'[{}]')[0].p!==q.p)return aiCard();if(!b.dataset.y){A.aiAnswer(q.p,false,'');A.aiSync();aiCard();return toast('안 넣었어요')}
+$('aic').onclick=e=>{const b=e.target.closest('button');if(!b||$('fs').disabled)return;const q=aiReq()[0],near=aiS().on;if(!q||JSON.parse($('aic').dataset.s||'[{}]')[0].p!==q.p)return aiCard();const done=(y,k)=>{if(near){A.aiAnswer(q.p,y,k);if(y)aiSend();A.aiSync();aiShare()}else{aiAN=[...aiAN.filter(a=>Date.now()-a.at<6048e5),{p:q.p,ok:y,k,at:Date.now()}];aiDoc('ai-ans',{ans:aiAN})}};if(!b.dataset.y){done(false,'');aiCard();return toast('안 넣었어요')}
  const d=aiDate(q),n=aiName(q).slice(0,100);let k;if(okDate(q.e)&&q.e>d){const id=rid();setCfg(v=>v.ev.push({id,n:n.slice(0,30),k:'',c:aiCat(q).c,from:d,to:q.e}));k='e|'+id}else{const v=norm(get(d));v.tasks=full(d);v.tasks.push({t:n,d:false,s:false,k:aiCat(q).id,r:''});k=`${d}|${n}|${v.tasks.filter(t=>t.t.trim()===n).length}`.slice(0,300);putT(d,v)}
- A.aiAnswer(q.p,true,k);aiSend();A.aiSync();if(d===cur)fields();marks();aiCard();toast(`${aiDay(d)}에 넣었어요`)};
+ flush();done(true,k);if(d===cur)fields();marks();aiCard();toast(`${aiDay(d)}에 넣었어요`)};
 function aiPage(){if(!A)return;const s=aiS(),on=s.on&&(s.ok||!aiOne),t=new Date(s.last),H=aiHide();if(s.ok||!s.on&&!s.busy)aiOne=false;$('rv-ai').textContent=!s.on?'꺼짐':s.err?'확인 필요':s.req?.length?`기다리는 것 ${s.req.length}`:'켜짐';$('ai0').hidden=on;$('ai1').hidden=!on;$('aig').disabled=!!s.busy;$('aim').className=s.busy?'w':'';$('aim').textContent=on?'':s.busy?'연결하는 중이에요':s.err||'';if(!on)return;
  $('ail').className=s.err&&!s.busy?'e':'';$('ail').textContent=s.busy?'옮기는 중이에요':s.err||(s.last?`${key(t)===today()?'오늘':`${t.getMonth()+1}월 ${t.getDate()}일`} ${t.toLocaleTimeString('ko-KR',{hour:'numeric',minute:'2-digit'})}에 맞췄어요`:'');$('ain').disabled=!!s.busy;$('aia').checked=s.auto;$('air').textContent=s.req?.length?`기다리는 것 ${s.req.length}`:'지금은 없어요';
  const C=[...cats().map(c=>[c.id,c.n,c.c]),['*','긴 일정, D-day','']],g=JSON.stringify([C,H]);if($('aic0').dataset.s!==g){$('aic0').dataset.s=g;$('aic0').replaceChildren(...C.map(([id,n,c])=>{const l=el('label','r'),w=el('span'),i=el('input');if(c){const u=el('i');u.style.setProperty('--c',c);w.append(u)}w.append(n||'이름 없음');i.type='checkbox';i.role='switch';i.setAttribute('role','switch');i.dataset.c=id;i.checked=!H.includes(id);l.append(w,i);return l}))}}
-if(A){$('r-ai').hidden=false;self.aiGot=()=>{aiCard();aiPage()};self.openAi=()=>{while(pgs.length)backPg();$('v-day').click();scrollTo(0,0);aiCard()};
+if(A){$('r-ai').hidden=false;self.aiGot=()=>{aiShare();aiCard();aiPage()};self.openAi=()=>{while(pgs.length)backPg();$('v-day').click();scrollTo(0,0);aiCard()};
  $('aig').onclick=()=>{aiOne=true;const e=A.aiOn($('aik').value);if(e){aiOne=false;$('aim').className='';$('aim').textContent=e;return}$('aik').value='';aiSend();aiPage()};$('ain').onclick=()=>{aiSend();A.aiSync();aiPage()};$('aia').onchange=e=>A.aiAuto(e.target.checked);
  $('aic0').onchange=e=>{const c=e.target.dataset.c,H=aiHide().filter(x=>x!==c);if(!e.target.checked)H.push(c);localStorage.setItem('ai-off',JSON.stringify(H));aiLater()};
- $('aiw').onclick=()=>{if(list(aiS().req).length)openAi();else toast('아직 부탁한 일정이 없어요')};$('aix').onclick=()=>{A.aiOff();aiCard();aiPage();toast('연결을 끊었어요. 노션 표는 그대로 남아 있어요')};
- document.addEventListener('visibilitychange',()=>{if(!document.hidden&&aiS().on){aiSend();A.aiSync()}});setInterval(()=>{if(!document.hidden&&aiS().on)A.aiSync()},60000)}
+ $('aiw').onclick=()=>{if(list(aiS().req).length)openAi();else toast('아직 부탁한 일정이 없어요')};$('aix').onclick=()=>{A.aiOff();if(aiRQ.length){aiRQ=[];aiDoc('ai-req',{req:[]})}aiCard();aiPage();toast('연결을 끊었어요. 노션 표는 그대로 남아 있어요')};
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&aiS().on){aiSend();A.aiSync()}});setInterval(()=>{if(!document.hidden&&aiS().on){A.aiSync();aiShare()}},60000)}
 self.pageBack=()=>{if(!pgs.length)return false;backPg();return true};self.pageInfo=pageInfo;
 
 let store=null;$('pb').onclick=()=>$('pfile').click();
@@ -994,10 +1000,10 @@ self.unfocus=unfocus;self.closeTop=closeTop;
 function restore(o){for(const[d,x]of Object.entries(o?.items||{}))if(okDate(d)&&!(d in pend)){R[d]=norm(x.v);pend[d]=str(x.base)}}
 function open(){if($('fs').disabled){$('fs').disabled=$('fs2').disabled=false;if(!Object.keys(pend).length||!ready)idle()}}
 function onData(s){if(s.metadata.fromCache&&ready)return;
- const now=()=>J(get(cur))+J(get(CFG)),before=now(),next={};for(const x of s.docs)if(okDate(x.id))next[x.id]=norm(x.data());
+ const now=()=>J(get(cur))+J(get(CFG)),before=now(),next={};for(const x of s.docs)if(okDate(x.id))next[x.id]=norm(x.data());else if(x.id==='ai-req')aiRQ=list(x.data().req).filter(q=>str(q?.p)&&str(q.n)).map(q=>({...q,n:q.n.slice(0,60)}));else if(x.id==='ai-ans')aiAN=list(x.data().ans).filter(a=>str(a?.p));
  if(!ready&&!s.metadata.fromCache){for(const d of Object.keys(pend)){const r=next[d];if(r&&J(r)!==pend[d]&&J(r)!==J(R[d]))next[d]=merge(r,R[d]);else next[d]=R[d]}R=next;ready=true;clearTimeout(late);keep();open();if(Object.keys(pend).length)flush();else idle();}
  else{for(const d of Object.keys(pend))next[d]=R[d];R=next}
- if(now()!==before)fields();marks()}
+ if(now()!==before)fields();marks();aiShare()}
 const late=setTimeout(()=>{if(!ready)open()},10000);
 async function connect(){if(!self.claude?.use){open();return}
  claude.use('assets').then(a=>{store=a;$('pb').hidden=!a}).catch(()=>{});
@@ -1011,4 +1017,4 @@ self.claude?.hot?.snapshot?.(()=>({cur,view,drafts:drafts(),money:{...F,a:$('amt
 self.claude?.hot?.ready?claude.hot.ready(start):start(self.claude?.hot?.data);
 }</script>
 </body></html>
-<!--end 1798849369-->
+<!--end 1798851782-->
