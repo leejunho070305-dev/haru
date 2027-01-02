@@ -112,7 +112,7 @@ service cloud.firestore {
  await loaded;show(on()?'busy':'off');if(N&&N.view()==='diary')$('v-diary').click();sync()});
 if(N){let H=innerHeight,W0=innerWidth,kb=false;addEventListener('resize',()=>{if(innerWidth!==W0){W0=innerWidth;H=innerHeight}H=Math.max(H,innerHeight);const n=document.querySelector('nav');const k=innerHeight<H*.78;if(n)n.style.display=k?'none':'';if(kb&&!k)self.unfocus?.();kb=k})}
 self.openDiary=()=>$('v-diary')?.click();
-self.appBack=()=>{if(self.closeTop?.())return true;if($('v-day').getAttribute('aria-pressed')!=='true'){$('v-day').click();scrollTo(0,0);return true}return false};
+self.appBack=()=>{if(self.closeTop?.())return true;if(document.getElementById('ob')?.hidden===false)return false;if($('v-day').getAttribute('aria-pressed')!=='true'){$('v-day').click();scrollTo(0,0);return true}return false};
 addEventListener('online',()=>sync());document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync();else if(on()&&Object.values(mem).some(r=>r.dirty)){clearTimeout(timer);sync()}});setInterval(()=>{if(!document.hidden)sync()},25000);
 self.__sync={sync,mem:()=>mem,merge3};
 })();
