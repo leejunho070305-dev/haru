@@ -1,9 +1,10 @@
-web/
-out/
+*.apk
+*.keystore
+*.pem
+*.zip
 assets/
 build/
-gen/
 cls/
-*.keystore
-*.apk
-*.zip
+gen/
+out/
+web/

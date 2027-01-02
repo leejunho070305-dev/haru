@@ -23,10 +23,11 @@ public class AlarmReceiver extends BroadcastReceiver {
     am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, t.getTimeInMillis(), pi);
   }
 
-  static void channel(Context c) {
+  static void channel(Context c) { channel(c, CH, "일기 알림"); }
+  static void channel(Context c, String id, String name) {
     try {
       Class<?> k = Class.forName("android.app.NotificationChannel");
-      Object ch = k.getConstructor(String.class, CharSequence.class, int.class).newInstance(CH, "일기 알림", 3);
+      Object ch = k.getConstructor(String.class, CharSequence.class, int.class).newInstance(id, name, 3);
       NotificationManager.class.getMethod("createNotificationChannel", k).invoke(c.getSystemService(Context.NOTIFICATION_SERVICE), ch);
     } catch (Exception e) { android.util.Log.e("haru", "channel", e); }
   }
@@ -36,13 +37,15 @@ public class AlarmReceiver extends BroadcastReceiver {
       String today = new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(new Date());
       if (pref(c).getBoolean("on", true) && !today.equals(pref(c).getString("written", ""))) notifyNow(c);
     }
-    schedule(c);
+    schedule(c); AiJob.schedule(c);
   }
 
+  static Notification.Builder builder(Context c, String id) {
+    try { return Notification.Builder.class.getConstructor(Context.class, String.class).newInstance(c, id); } catch (Exception e) { android.util.Log.e("haru", "builder", e); return new Notification.Builder(c); }
+  }
   static void notifyNow(Context c) {
     channel(c);
-    Notification.Builder b = new Notification.Builder(c);
-    try { b = Notification.Builder.class.getConstructor(Context.class, String.class).newInstance(c, CH); } catch (Exception e) { android.util.Log.e("haru", "builder", e); }
+    Notification.Builder b = builder(c, CH);
     Intent open = new Intent(c, MainActivity.class).putExtra("view", "diary").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
     String q = ASK[Calendar.getInstance().get(Calendar.DAY_OF_YEAR) % ASK.length];
     b.setSmallIcon(R.mipmap.ic_note).setColor(0xFF17181C).setContentTitle("오늘 일기 쓸 시간이에요").setContentText(q).setAutoCancel(true)
