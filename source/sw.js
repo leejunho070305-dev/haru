@@ -1,5 +1,5 @@
 // 글꼴과 그림은 저장해 둔 것을 쓰고, 화면은 늘 최신 것을 먼저 받는다
-const C='todayish-1',F=['./','pretendard.woff2','gaegu.woff2','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
+const C='todayish-2',F=['./','pretendard.woff2','gaegu.woff2','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('todayish-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url),R=new URL('./',self.location);if(e.request.method!=='GET'||u.origin!==R.origin||!u.pathname.startsWith(R.pathname)||u.search)return;
